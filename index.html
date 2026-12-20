@@ -586,8 +586,8 @@
         <div class="flex items-center justify-between gap-2">
           <span class="text-xs uppercase tracking-[0.14em] text-gray-400">Telegram</span>
           <div class="flex items-center gap-2">
-            <a href="https://t.me/thekaranmaneofficial" target="_blank" rel="noopener noreferrer" class="text-white hover:text-[#e5b449] transition-colors font-medium">
-              @thekaranmaneofficial
+            <a href="https://t.me/karanmaneofficial" target="_blank" rel="noopener noreferrer" class="text-white hover:text-[#e5b449] transition-colors font-medium">
+              @karanmaneofficial
             </a>
             <button id="copyTelegramBtn" type="button" aria-label="Copy Telegram handle"
               class="text-[10px] uppercase tracking-[0.12em] px-2 py-1 rounded border border-[#4f2800] text-[#e5b449] hover:border-[#d6a237] transition-colors">
@@ -681,14 +681,14 @@
     // Copy-friendly Telegram handle button using document.execCommand('copy')
     document.getElementById("copyTelegramBtn").addEventListener("click", () => {
       const tempInput = document.createElement("input");
-      tempInput.value = "@thekaranmaneofficial";
+      tempInput.value = "@karanmaneofficial";
       document.body.appendChild(tempInput);
       tempInput.select();
       try {
         document.execCommand("copy");
-        showToast("Copied @thekaranmaneofficial");
+        showToast("Copied @karanmaneofficial");
       } catch (err) {
-        showToast("Telegram: @thekaranmaneofficial");
+        showToast("Telegram: @karanmaneofficial");
       }
       document.body.removeChild(tempInput);
     });
