@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KarancyFx — ARC (Algorithmic Reversal Calculations)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#080706',
+            card: '#11100e',
+            panel: '#151310',
+            line: '#2a2218',
+            gold: '#e5b449',
+            goldSoft: '#c99a3b',
+            brandBrown: '#4F2800',
+            muted: '#a69d8f',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            editorial: ['Playfair Display', 'Georgia', 'serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      background-color: #080706;
+      color: #f5f0e6;
+      background-image: radial-gradient(circle at 50% 0%, rgba(229, 180, 73, 0.08), transparent 45%);
+    }
+    .gold-gradient {
+      background: linear-gradient(135deg, #f3cd6d 0%, #d49d35 100%);
+    }
+    .card-glow {
+      box-shadow: 0 12px 40px -16px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(229, 180, 73, 0.12);
+    }
+    .faq-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.28s ease;
+    }
+    .faq-item.open .faq-content {
+      max-height: 320px;
+    }
+    .faq-item.open .faq-icon {
+      transform: rotate(45deg);
+    }
+    .faq-icon {
+      transition: transform 0.22s ease;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased pb-28 selection:bg-gold/30 selection:text-white">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-40 border-b border-line/80 bg-obsidian/90 backdrop-blur-md">
+    <div class="mx-auto flex max-w-2xl items-center justify-between px-4 py-3.5">
+      <a href="#top" class="flex items-center gap-3">
+        <!-- Apna logo.png same folder mein upload karein -->
+        <img src="./logo.png" alt="KarancyFx Logo" class="h-9 w-9 rounded-lg border border-gold/30 bg-panel object-contain p-0.5" />
+        <span class="text-sm font-bold tracking-[0.22em] text-gold">KARANCYFX</span>
+      </a>
+      <button id="menuBtn" type="button" aria-label="Open menu" class="flex h-10 w-10 items-center justify-center rounded-lg border border-gold/30 bg-panel text-gold hover:border-gold/60">
+        <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" d="M4 7h16M4 17h16" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Slide-out Drawer -->
+  <div id="drawerBackdrop" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm">
+    <aside class="ml-auto flex h-full w-72 flex-col justify-between border-l border-line bg-card p-6">
+      <div>
+        <div class="mb-8 flex items-center justify-between">
+          <div class="flex items-center gap-2.5">
+            <img src="./logo.png" alt="KarancyFx" class="h-8 w-8 rounded-md border border-gold/30 object-contain" />
+            <span class="text-xs font-bold tracking-[0.2em] text-gold">KARANCYFX</span>
+          </div>
+          <button id="closeMenuBtn" type="button" aria-label="Close menu" class="rounded-lg border border-line p-2 text-muted hover:text-white">
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" d="M6 6l12 12M18 6L6 18" />
+            </svg>
+          </button>
+        </div>
+        <nav class="space-y-4 text-sm font-medium text-neutral-200">
+          <a href="#overview" class="drawer-link block border-b border-line/60 pb-3 hover:text-gold">Overview</a>
+          <a href="#concepts" class="drawer-link block border-b border-line/60 pb-3 hover:text-gold">Concepts & Examples</a>
+          <a href="#curriculum" class="drawer-link block border-b border-line/60 pb-3 hover:text-gold">Curriculum</a>
+          <a href="#pricing" class="drawer-link block border-b border-line/60 pb-3 hover:text-gold">Fees & Enrollment</a>
+          <a href="#faq" class="drawer-link block border-b border-line/60 pb-3 hover:text-gold">FAQ</a>
+          <a href="#contact" class="drawer-link block pb-2 hover:text-gold">Contact Us</a>
+        </nav>
+      </div>
+      <a href="#pricing" class="drawer-link gold-gradient block rounded-xl py-3 text-center text-xs font-bold tracking-[0.16em] text-black uppercase">
+        Join Class
+      </a>
+    </aside>
+  </div>
+
+  <main id="top" class="mx-auto max-w-2xl px-4">
+
+    <!-- Hero -->
+    <section class="py-12 text-center sm:py-16">
+      <div class="mb-4 inline-flex items-center gap-2 rounded-full border border-gold/30 bg-gold/10 px-3.5 py-1 text-[11px] font-semibold tracking-[0.18em] text-gold uppercase">
+        Algorithmic Reversal Calculations
+      </div>
+      <h1 class="font-editorial text-5xl font-bold tracking-tight text-white sm:text-6xl">
+        ARC
+      </h1>
+      <p class="mt-3 text-lg font-medium text-gold/95 sm:text-xl">
+        Structured Reversal &amp; Execution Complete Mentorship
+      </p>
+      <p class="mx-auto mt-4 max-w-md text-sm leading-relaxed text-muted">
+        Read Price Geometry, Measure Supply &amp; Demand &amp; Map Exhaustion Zones. Built for disciplined live execution. Educational purposes only.
+      </p>
+    </section>
+
+    <!-- 2x2 Overview Grid (Equal Font Size) -->
+    <section id="overview" class="mb-12">
+      <div class="overflow-hidden rounded-2xl border border-line bg-card card-glow">
+        <div class="grid grid-cols-2 divide-x divide-y divide-line">
+          <div class="p-5 sm:p-6">
+            <p class="text-[11px] font-semibold tracking-[0.18em] text-muted uppercase">Duration</p>
+            <p class="mt-2 font-editorial text-lg leading-snug text-white">2–3 Weeks</p>
+          </div>
+          <div class="p-5 sm:p-6">
+            <p class="text-[11px] font-semibold tracking-[0.18em] text-muted uppercase">Mentorship</p>
+            <p class="mt-2 font-editorial text-lg leading-snug text-white">1-to-1 Mentorship</p>
+          </div>
+          <div class="p-5 sm:p-6">
+            <p class="text-[11px] font-semibold tracking-[0.18em] text-muted uppercase">Format</p>
+            <p class="mt-2 font-editorial text-lg leading-snug text-white">Only Live</p>
+          </div>
+          <div class="p-5 sm:p-6">
+            <p class="text-[11px] font-semibold tracking-[0.18em] text-muted uppercase">Community</p>
+            <p class="mt-2 font-editorial text-lg leading-snug text-white">Telegram Live Chatting &amp; Discussion Group</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Visual Concepts -->
+    <section id="concepts" class="mb-14 space-y-6">
+      <div class="flex items-center gap-3">
+        <span class="h-px w-8 bg-gold"></span>
+        <span class="text-[11px] font-semibold tracking-[0.2em] text-gold uppercase">Example Diagrams</span>
+      </div>
+
+      <!-- Diagram 1: Golden Fibonacci Setup -->
+      <div class="rounded-2xl border border-line bg-card p-5 card-glow">
+        <div class="mb-3 flex items-center justify-between">
+          <h2 class="font-editorial text-xl font-semibold text-white">Golden Fibonacci Setup</h2>
+          <span class="rounded border border-gold/30 bg-gold/10 px-2 py-0.5 text-[10px] font-semibold tracking-wider text-gold uppercase">Example</span>
+        </div>
+        <div class="overflow-hidden rounded-xl border border-line bg-obsidian p-3">
+          <svg viewBox="0 0 420 200" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="exhaustGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#e5b449" stop-opacity="0.22" />
+                <stop offset="100%" stop-color="#4F2800" stop-opacity="0.35" />
+              </linearGradient>
+            </defs>
+            <!-- Grid lines -->
+            <line x1="20" y1="40" x2="400" y2="40" stroke="#262018" stroke-dasharray="3 4" />
+            <line x1="20" y1="88" x2="400" y2="88" stroke="#4F2800" stroke-width="1" stroke-dasharray="4 3" />
+            <line x1="20" y1="112" x2="400" y2="112" stroke="#4F2800" stroke-width="1" stroke-dasharray="4 3" />
+            <line x1="20" y1="160" x2="400" y2="160" stroke="#262018" stroke-dasharray="3 4" />
+            <!-- Merged Slim Exhaustion Zones Band -->
+            <rect x="20" y="88" width="380" height="24" fill="url(#exhaustGrad)" />
+            <text x="392" y="103" text-anchor="end" fill="#e5b449" font-size="9" font-family="Inter, sans-serif" letter-spacing="1.2" font-weight="600">EXHAUSTION ZONES</text>
+            <!-- Candles -->
+            <!-- Impulse up -->
+            <line x1="55" y1="145" x2="55" y2="170" stroke="#e5b449" stroke-width="1.5" />
+            <rect x="49" y="148" width="12" height="16" rx="1.5" fill="#e5b449" />
+            <line x1="85" y1="115" x2="85" y2="152" stroke="#e5b449" stroke-width="1.5" />
+            <rect x="79" y="120" width="12" height="26" rx="1.5" fill="#e5b449" />
+            <line x1="115" y1="68" x2="115" y2="125" stroke="#e5b449" stroke-width="1.5" />
+            <rect x="109" y="76" width="12" height="40" rx="1.5" fill="#e5b449" />
+            <line x1="145" y1="36" x2="145" y2="80" stroke="#e5b449" stroke-width="1.5" />
+            <rect x="139" y="42" width="12" height="32" rx="1.5" fill="#e5b449" />
+            <!-- Retracement into zone -->
+            <line x1="178" y1="44" x2="178" y2="84" stroke="#64748b" stroke-width="1.5" />
+            <rect x="172" y="48" width="12" height="28" rx="1.5" fill="#1f2937" stroke="#475569" stroke-width="1" />
+            <line x1="210" y1="68" x2="210" y2="108" stroke="#64748b" stroke-width="1.5" />
+            <rect x="204" y="74" width="12" height="26" rx="1.5" fill="#1f2937" stroke="#475569" stroke-width="1" />
+            <!-- Confirmation reversal -->
+            <line x1="242" y1="78" x2="242" y2="114" stroke="#e5b449" stroke-width="1.5" />
+            <rect x="236" y="84" width="12" height="20" rx="1.5" fill="#e5b449" />
+            <line x1="274" y1="46" x2="274" y2="90" stroke="#e5b449" stroke-width="1.5" />
+            <rect x="268" y="54" width="12" height="28" rx="1.5" fill="#e5b449" />
+            <line x1="306" y1="26" x2="306" y2="62" stroke="#e5b449" stroke-width="1.5" />
+            <rect x="300" y="34" width="12" height="22" rx="1.5" fill="#e5b449" />
+            <!-- Level labels -->
+            <text x="26" y="34" fill="#a69d8f" font-size="9" font-family="Inter, sans-serif">0.000 (High)</text>
+            <text x="26" y="83" fill="#e5b449" font-size="9" font-family="Inter, sans-serif">0.500</text>
+            <text x="26" y="124" fill="#e5b449" font-size="9" font-family="Inter, sans-serif">0.618</text>
+            <text x="26" y="175" fill="#a69d8f" font-size="9" font-family="Inter, sans-serif">1.000 (Low)</text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Diagram 2: Phantom Zone Concept -->
+      <div class="rounded-2xl border border-line bg-card p-5 card-glow">
+        <div class="mb-3 flex items-center justify-between">
+          <h2 class="font-editorial text-xl font-semibold text-white">Phantom Zone Concept</h2>
+          <span class="rounded border border-gold/30 bg-gold/10 px-2 py-0.5 text-[10px] font-semibold tracking-wider text-gold uppercase">Example</span>
+        </div>
+        <div class="overflow-hidden rounded-xl border border-line bg-obsidian p-3">
+          <svg viewBox="0 0 420 220" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
+            <!-- 6 Equidistant Projection Lines -->
+            <line x1="20" y1="28" x2="400" y2="28" stroke="#4F2800" stroke-width="1" stroke-dasharray="4 3" />
+            <line x1="20" y1="62" x2="400" y2="62" stroke="#4F2800" stroke-width="1" stroke-dasharray="4 3" />
+            <line x1="20" y1="96" x2="400" y2="96" stroke="#e5b449" stroke-opacity="0.45" stroke-width="1" stroke-dasharray="3 3" />
+            <line x1="20" y1="130" x2="400" y2="130" stroke="#4F2800" stroke-width="1" stroke-dasharray="4 3" />
+            <line x1="20" y1="164" x2="400" y2="164" stroke="#4F2800" stroke-width="1" stroke-dasharray="4 3" />
+            <line x1="20" y1="198" x2="400" y2="198" stroke="#4F2800" stroke-width="1" stroke-dasharray="4 3" />
+            <!-- Stop / Target Bands -->
+            <rect x="215" y="130" width="165" height="34" fill="#334155" fill-opacity="0.32" stroke="#64748b" stroke-width="0.7" />
+            <rect x="215" y="62" width="165" height="34" fill="#e5b449" fill-opacity="0.16" stroke="#e5b449" stroke-width="0.8" />
+            <rect x="215" y="28" width="165" height="34" fill="#16a34a" fill-opacity="0.18" stroke="#22c55e" stroke-width="0.8" />
+            <!-- Candles moving into Phantom Zone -->
+            <line x1="65" y1="150" x2="65" y2="188" stroke="#64748b" stroke-width="1.5" />
+            <rect x="59" y="156" width="12" height="24" rx="1.5" fill="#1f2937" stroke="#475569" stroke-width="1" />
+            <line x1="100" y1="132" x2="100" y2="168" stroke="#e5b449" stroke-width="1.5" />
+            <rect x="94" y="140" width="12" height="22" rx="1.5" fill="#e5b449" />
+            <line x1="135" y1="112" x2="135" y2="148" stroke="#64748b" stroke-width="1.5" />
+            <rect x="129" y="120" width="12" height="20" rx="1.5" fill="#1f2937" stroke="#475569" stroke-width="1" />
+            <line x1="170" y1="90" x2="170" y2="134" stroke="#e5b449" stroke-width="1.5" />
+            <rect x="164" y="96" width="12" height="30" rx="1.5" fill="#e5b449" />
+            <line x1="205" y1="68" x2="205" y2="108" stroke="#e5b449" stroke-width="1.5" />
+            <rect x="199" y="76" width="12" height="24" rx="1.5" fill="#e5b449" />
+            <line x1="255" y1="36" x2="255" y2="82" stroke="#e5b449" stroke-width="1.5" />
+            <rect x="249" y="42" width="12" height="30" rx="1.5" fill="#e5b449" />
+            <!-- Labels -->
+            <text x="223" y="48" fill="#4ade80" font-size="9" font-family="Inter, sans-serif" font-weight="600">TARGET / ROOM</text>
+            <text x="223" y="82" fill="#e5b449" font-size="9" font-family="Inter, sans-serif" font-weight="600">PHANTOM ZONE</text>
+            <text x="223" y="150" fill="#cbd5e1" font-size="9" font-family="Inter, sans-serif" font-weight="600">STOP BAND</text>
+            <text x="26" y="23" fill="#a69d8f" font-size="8.5" font-family="Inter, sans-serif">EQ +3</text>
+            <text x="26" y="57" fill="#a69d8f" font-size="8.5" font-family="Inter, sans-serif">EQ +2</text>
+            <text x="26" y="91" fill="#e5b449" font-size="8.5" font-family="Inter, sans-serif">EQ +1</text>
+            <text x="26" y="125" fill="#a69d8f" font-size="8.5" font-family="Inter, sans-serif">OPEN</text>
+            <text x="26" y="159" fill="#a69d8f" font-size="8.5" font-family="Inter, sans-serif">EQ -1</text>
+            <text x="26" y="193" fill="#a69d8f" font-size="8.5" font-family="Inter, sans-serif">EQ -2</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- Curriculum -->
+    <section id="curriculum" class="mb-14">
+      <div class="flex items-center gap-3">
+        <span class="h-px w-8 bg-gold"></span>
+        <span class="text-[11px] font-semibold tracking-[0.2em] text-gold uppercase">The Curriculum</span>
+      </div>
+      <h2 class="mt-3 font-editorial text-3xl font-bold text-white">What You Will Learn</h2>
+      <p class="mt-2 text-sm leading-relaxed text-muted">
+        Six focused modules covering market structure, equidistant projection levels, reversal setups and concepts, entry confirmation, and risk management.
+      </p>
+
+      <div class="mt-6 space-y-3">
+        <div class="rounded-xl border border-line bg-card p-5">
+          <span class="text-xs font-bold tracking-[0.18em] text-gold">01</span>
+          <h3 class="mt-1 font-editorial text-xl text-white">Market Structure</h3>
+          <p class="mt-1 text-sm text-muted">Reading clean directional flow, internal vs. external shifts, and high-probability liquidity sweeps.</p>
+        </div>
+        <div class="rounded-xl border border-line bg-card p-5">
+          <span class="text-xs font-bold tracking-[0.18em] text-gold">02</span>
+          <h3 class="mt-1 font-editorial text-xl text-white">Equidistant Projection Levels</h3>
+          <p class="mt-1 text-sm text-muted">Anchoring session opens and previous closes to project objective reaction levels before price arrives.</p>
+        </div>
+        <div class="rounded-xl border border-line bg-card p-5">
+          <span class="text-xs font-bold tracking-[0.18em] text-gold">03</span>
+          <h3 class="mt-1 font-editorial text-xl text-white">Golden Fibonacci Setup</h3>
+          <p class="mt-1 text-sm text-muted">Mapping exhaustion zones where momentum stalls and high-probability reversals originate.</p>
+        </div>
+        <div class="rounded-xl border border-line bg-card p-5">
+          <span class="text-xs font-bold tracking-[0.18em] text-gold">04</span>
+          <h3 class="mt-1 font-editorial text-xl text-white">Phantom Zone Concept</h3>
+          <p class="mt-1 text-sm text-muted">Identifying hidden supply-demand pockets with clear stop bands and target room.</p>
+        </div>
+        <div class="rounded-xl border border-line bg-card p-5">
+          <span class="text-xs font-bold tracking-[0.18em] text-gold">05</span>
+          <h3 class="mt-1 font-editorial text-xl text-white">Entry Module — CSF (Confirmed Structure Flip)</h3>
+          <p class="mt-1 text-sm text-muted">Waiting for confirmed candle-close structure flips to eliminate premature entries.</p>
+        </div>
+        <div class="rounded-xl border border-line bg-card p-5">
+          <span class="text-xs font-bold tracking-[0.18em] text-gold">06</span>
+          <h3 class="mt-1 font-editorial text-xl text-white">Capital Preservation &amp; Risk Management</h3>
+          <p class="mt-1 text-sm text-muted">Position sizing, daily loss limits, and structured trade management to protect capital.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing -->
+    <section id="pricing" class="mb-14">
+      <div class="rounded-2xl border border-gold/40 bg-card p-6 text-center card-glow sm:p-8">
+        <span class="inline-block rounded-full border border-gold/40 bg-gold/15 px-3 py-1 text-[11px] font-bold tracking-[0.16em] text-gold uppercase">
+          60% Off
+        </span>
+        <h2 class="mt-4 font-editorial text-2xl font-bold text-white">ARC Complete Mentorship</h2>
+        <div class="mt-4 flex flex-col items-center justify-center gap-1">
+          <!-- Larger struck-through ₹25,000, smaller bold gold ₹9,999 -->
+          <span class="text-4xl font-semibold text-neutral-500 line-through sm:text-5xl">₹25,000</span>
+          <span class="text-2xl font-bold text-gold sm:text-3xl">₹9,999</span>
+        </div>
+        <p class="mt-2 text-xs text-muted">One-time fee • Live mentorship + Telegram discussion group</p>
+        <button type="button" class="pay-trigger gold-gradient mt-6 w-full rounded-xl py-3.5 text-sm font-bold tracking-[0.18em] text-black uppercase transition hover:opacity-95">
+          Pay &amp; Join Class
+        </button>
+        <p class="mt-3 text-[11px] text-muted">Secure payment via Razorpay. Redirects automatically after payment confirmation.</p>
+      </div>
+    </section>
+
+    <!-- FAQ (All 6 Items) -->
+    <section id="faq" class="mb-14">
+      <div class="flex items-center gap-3">
+        <span class="h-px w-8 bg-gold"></span>
+        <span class="text-[11px] font-semibold tracking-[0.2em] text-gold uppercase">FAQ</span>
+      </div>
+      <h2 class="mt-3 font-editorial t
