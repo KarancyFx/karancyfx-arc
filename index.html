@@ -27,6 +27,7 @@
       background-size: 44px 44px, 44px 44px, 100% 100%;
       color: #f3f4f6;
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
     }
 
     .font-editorial {
@@ -38,11 +39,36 @@
       border: 1px solid rgba(214, 162, 55, 0.16);
     }
 
+    /* Gold CTA with periodic flash/shimmer */
     .gold-cta {
+      position: relative;
+      overflow: hidden;
       background: linear-gradient(180deg, #e5b449 0%, #c69128 100%);
       color: #090b0f;
       box-shadow: 0 8px 24px -8px rgba(214, 162, 55, 0.45);
       transition: transform 0.15s ease, filter 0.15s ease;
+    }
+
+    .gold-cta::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(
+        110deg,
+        transparent 0%,
+        rgba(255, 255, 255, 0.45) 50%,
+        transparent 100%
+      );
+      animation: ctaFlash 3.4s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes ctaFlash {
+      0%, 72% { left: -120%; }
+      100% { left: 160%; }
     }
 
     .gold-cta:hover {
@@ -51,6 +77,94 @@
 
     .gold-cta:active {
       transform: scale(0.98);
+    }
+
+    /* Repeatable Hero Right-to-Left Animation */
+    .rtl-anim {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .rtl-anim.run-rtl {
+      animation: heroSlideRTL 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .delay-1 { animation-delay: 0.04s !important; }
+    .delay-2 { animation-delay: 0.14s !important; }
+    .delay-3 { animation-delay: 0.24s !important; }
+    .delay-4 { animation-delay: 0.34s !important; }
+    .delay-5 { animation-delay: 0.44s !important; }
+
+    @keyframes heroSlideRTL {
+      from {
+        opacity: 0;
+        transform: translateX(40px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    /* Repeatable Scroll Reveal */
+    .scroll-reveal {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .scroll-reveal.run-reveal {
+      animation: revealFadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @keyframes revealFadeUp {
+      from {
+        opacity: 0.15;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Our Approach Continuous Float */
+    .approach-float {
+      animation: floatCard 4.6s ease-in-out infinite;
+      will-change: transform;
+    }
+
+    .approach-float:hover {
+      animation-play-state: paused;
+    }
+
+    @keyframes floatCard {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      25% { transform: translateY(-4px) rotate(0.4deg); }
+      50% { transform: translateY(-7px) rotate(0deg); }
+      75% { transform: translateY(-3px) rotate(-0.4deg); }
+    }
+
+    /* Student Reviews Infinite Marquee */
+    .reviews-marquee {
+      overflow: hidden;
+      mask-image: linear-gradient(to right, transparent, black 7%, black 93%, transparent);
+      -webkit-mask-image: linear-gradient(to right, transparent, black 7%, black 93%, transparent);
+    }
+
+    .reviews-track {
+      display: flex;
+      gap: 12px;
+      width: max-content;
+      animation: marqueeRTL 36s linear infinite;
+    }
+
+    .reviews-marquee:hover .reviews-track {
+      animation-play-state: paused;
+    }
+
+    @keyframes marqueeRTL {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
     }
   </style>
 </head>
@@ -71,8 +185,8 @@
     </div>
   </header>
 
-  <!-- Slide-out Drawer Menu -->
-  <div id="drawerOverlay" class="fixed inset-0 z-50 bg-black/75 hidden" role="dialog" aria-modal="true" aria-label="Navigation menu">
+  <!-- Slide-out Drawer Menu (ONLY 3 Social Links) -->
+  <div id="drawerOverlay" class="fixed inset-0 z-50 bg-black/75 hidden" role="dialog" aria-modal="true" aria-label="Social links menu">
     <div class="max-w-md mx-auto h-full bg-[#07090d] border-x border-[#4f2800]/60 flex flex-col">
       <div class="px-4 h-16 flex items-center justify-between border-b border-[#4f2800]/60">
         <div class="flex items-center gap-3">
@@ -84,16 +198,32 @@
           &times;
         </button>
       </div>
-      <nav class="p-5 space-y-2 text-lg text-gray-100">
-        <a href="#curriculum" class="drawer-link block py-3 border-b border-white/10 hover:text-[#e5b449] transition-colors">Mentorship</a>
-        <a href="#features" class="drawer-link block py-3 border-b border-white/10 hover:text-[#e5b449] transition-colors">Features</a>
-        <a href="#pricing" class="drawer-link block py-3 border-b border-white/10 hover:text-[#e5b449] transition-colors">Pricing</a>
-        <a href="#faq" class="drawer-link block py-3 border-b border-white/10 hover:text-[#e5b449] transition-colors">FAQ</a>
-        <a href="#contact" class="drawer-link block py-3 border-b border-white/10 hover:text-[#e5b449] transition-colors">Contact</a>
-        <button type="button" data-pay-trigger
-          class="gold-cta w-full mt-5 py-3.5 rounded-md font-semibold tracking-[0.18em] uppercase text-sm">
-          Join Class
-        </button>
+      <nav class="p-5 space-y-3 text-base text-gray-100">
+        <a href="https://t.me/+9_AviK9y3m1mODc1" target="_blank" rel="noopener noreferrer"
+          class="drawer-link flex items-center gap-3.5 px-4 py-3.5 rounded-md border border-[#4f2800]/80 bg-[#0e1219] hover:border-[#d6a237] hover:text-[#e5b449] transition-colors">
+          <svg viewBox="0 0 24 24" fill="#e5b449" class="w-5 h-5 shrink-0" aria-hidden="true">
+            <path d="M21.9 4.6c.3-1.2-.8-2.2-1.9-1.7L2.6 9.8c-1.2.5-1.1 2.2.1 2.6l4.4 1.4 1.7 5.3c.3 1 1.6 1.3 2.3.5l2.5-2.5 4.8 3.5c.9.7 2.2.2 2.4-.9l3.1-15.1zM8.3 13.1l9.2-5.8-7.4 7.1-.3 3.2-1.5-4.5z"/>
+          </svg>
+          <span class="font-medium">Free Telegram Group</span>
+        </a>
+
+        <a href="https://www.instagram.com/karancyfx?hvrq=cTQ3OG9qNW5udmZn" target="_blank" rel="noopener noreferrer"
+          class="drawer-link flex items-center gap-3.5 px-4 py-3.5 rounded-md border border-[#4f2800]/80 bg-[#0e1219] hover:border-[#d6a237] hover:text-[#e5b449] transition-colors">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#e5b449" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5 shrink-0" aria-hidden="true">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+          </svg>
+          <span class="font-medium">Instagram</span>
+        </a>
+
+        <a href="https://youtube.com/@karancyfx?si=J-pASOtxjluOd9qK" target="_blank" rel="noopener noreferrer"
+          class="drawer-link flex items-center gap-3.5 px-4 py-3.5 rounded-md border border-[#4f2800]/80 bg-[#0e1219] hover:border-[#d6a237] hover:text-[#e5b449] transition-colors">
+          <svg viewBox="0 0 24 24" fill="#e5b449" class="w-5 h-5 shrink-0" aria-hidden="true">
+            <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/>
+          </svg>
+          <span class="font-medium">YouTube Channel</span>
+        </a>
       </nav>
     </div>
   </div>
@@ -101,36 +231,58 @@
   <!-- Main Content -->
   <main id="top" class="max-w-md mx-auto px-4 pt-9 space-y-11">
 
-    <!-- Hero Section (No extra button in hero) -->
-    <section class="space-y-4">
-      <div class="flex items-center gap-3 text-xs font-medium tracking-[0.22em] text-[#e5b449] uppercase">
+    <!-- Hero Section (Right-to-Left Repeatable Animation) -->
+    <section id="heroSection" class="space-y-4">
+      <div class="rtl-anim run-rtl delay-1 flex items-center gap-3 text-xs font-medium tracking-[0.22em] text-[#e5b449] uppercase">
         <span class="w-8 h-px bg-[#d6a237]"></span>
         <span>KarancyFx Presents</span>
       </div>
 
       <div>
-        <h1 class="font-editorial text-6xl font-bold leading-none text-[#e5b449] tracking-tight">
+        <h1 class="rtl-anim run-rtl delay-2 font-editorial text-6xl font-bold leading-none text-[#e5b449] tracking-tight">
           ARC
         </h1>
-        <p class="font-editorial text-2xl sm:text-[26px] font-semibold text-white mt-2 leading-snug">
+        <p class="rtl-anim run-rtl delay-3 font-editorial text-2xl sm:text-[26px] font-semibold text-white mt-2 leading-snug">
           Algorithmic Reversal Calculations
         </p>
       </div>
 
-      <p class="text-[11px] font-semibold tracking-[0.2em] text-[#d6a237] uppercase leading-relaxed">
+      <p class="rtl-anim run-rtl delay-4 text-[11px] font-semibold tracking-[0.2em] text-[#d6a237] uppercase leading-relaxed">
         Structured Reversal &amp; Execution Complete Mentorship
       </p>
 
-      <p class="font-editorial italic text-[22px] text-gray-200 leading-snug pt-1">
+      <p class="rtl-anim run-rtl delay-5 font-editorial italic text-[22px] text-gray-200 leading-snug pt-1">
         Read Price Geometry, Measure Supply &amp; Demand &amp; Map Exhaustion Zones
       </p>
     </section>
 
-    <!-- Two Stacked EXAMPLE Concept Cards -->
+    <!-- Our Approach Section (Continuous Floating Card) -->
+    <section class="scroll-reveal">
+      <div class="approach-float surface-card rounded-lg p-6 space-y-4 border border-[#d6a237]/30 shadow-2xl shadow-black/50">
+        <div class="flex items-center gap-3 text-xs font-medium tracking-[0.22em] text-[#e5b449] uppercase">
+          <span class="w-8 h-px bg-[#d6a237]"></span>
+          <span>Our Approach</span>
+        </div>
+        <h2 class="font-editorial text-3xl text-white leading-snug">
+          Pure Calculation. Zero Noise.
+        </h2>
+        <div class="grid grid-cols-2 gap-2.5">
+          <div class="rounded-md bg-white/[0.03] border border-white/10 py-3 px-2 text-center text-sm text-gray-400 line-through">No SMC</div>
+          <div class="rounded-md bg-white/[0.03] border border-white/10 py-3 px-2 text-center text-sm text-gray-400 line-through">No ICT</div>
+          <div class="rounded-md bg-white/[0.03] border border-white/10 py-3 px-2 text-center text-sm text-gray-400 line-through">No Trendlines</div>
+          <div class="rounded-md bg-white/[0.03] border border-white/10 py-3 px-2 text-center text-sm text-gray-400 line-through">No Complicated Structures</div>
+        </div>
+        <div class="rounded-md bg-[#d6a237]/10 border border-[#d6a237]/35 px-4 py-3 text-center text-sm font-semibold text-[#f3d286]">
+          Built purely on mathematical price calculations.
+        </div>
+      </div>
+    </section>
+
+    <!-- Two Stacked EXAMPLE Concept Cards (EXACT AS-IT-IS) -->
     <section class="space-y-6">
 
       <!-- Card 1: GOLDEN FIBONACCI SETUP • EXAMPLE -->
-      <article class="surface-card rounded-lg overflow-hidden shadow-2xl shadow-black/50">
+      <article class="scroll-reveal surface-card rounded-lg overflow-hidden shadow-2xl shadow-black/50">
         <div class="px-4 py-3 border-b border-white/10 flex items-center justify-between bg-[#0b0f16]">
           <div class="flex items-center gap-2.5 text-[11px] font-semibold tracking-[0.15em] text-gray-200 uppercase">
             <span class="flex gap-1.5" aria-hidden="true">
@@ -254,7 +406,7 @@
       </article>
 
       <!-- Card 2: PHANTOM ZONE CONCEPT • EXAMPLE -->
-      <article class="surface-card rounded-lg overflow-hidden shadow-2xl shadow-black/50">
+      <article class="scroll-reveal surface-card rounded-lg overflow-hidden shadow-2xl shadow-black/50">
         <div class="px-4 py-3 border-b border-white/10 flex items-center justify-between bg-[#0b0f16]">
           <div class="flex items-center gap-2.5 text-[11px] font-semibold tracking-[0.15em] text-gray-200 uppercase">
             <span class="flex gap-1.5" aria-hidden="true">
@@ -395,7 +547,7 @@
     </section>
 
     <!-- 2x2 Overview Grid (Exact Same Font Size Across All Four Values) -->
-    <section class="grid grid-cols-2 surface-card rounded-lg overflow-hidden divide-x divide-y divide-white/10">
+    <section class="scroll-reveal grid grid-cols-2 surface-card rounded-lg overflow-hidden divide-x divide-y divide-white/10">
       <div class="p-4">
         <div class="text-[10px] tracking-[0.2em] text-gray-400 uppercase">Duration</div>
         <div class="text-lg font-editorial leading-snug text-white mt-1">2–3 Weeks</div>
@@ -415,7 +567,7 @@
     </section>
 
     <!-- Curriculum (Modules 01–06) -->
-    <section id="curriculum" class="space-y-4">
+    <section id="curriculum" class="scroll-reveal space-y-4">
       <div class="flex items-center gap-3 text-xs tracking-[0.22em] text-[#e5b449] uppercase">
         <span class="w-8 h-px bg-[#d6a237]"></span>
         <span>The Curriculum</span>
@@ -465,7 +617,7 @@
     </section>
 
     <!-- Mentorship Features -->
-    <section id="features" class="space-y-4">
+    <section id="features" class="scroll-reveal space-y-4">
       <div class="flex items-center gap-3 text-xs tracking-[0.22em] text-[#e5b449] uppercase">
         <span class="w-8 h-px bg-[#d6a237]"></span>
         <span>Mentorship Features</span>
@@ -484,8 +636,95 @@
       </div>
     </section>
 
+    <!-- Student Reviews Marquee (No Sample Review tag | 1x 3★, 2x 4★, 3x 5★) -->
+    <section id="reviews" class="scroll-reveal space-y-4">
+      <div class="flex items-center gap-3 text-xs tracking-[0.22em] text-[#e5b449] uppercase">
+        <span class="w-8 h-px bg-[#d6a237]"></span>
+        <span>Student Reviews</span>
+      </div>
+      <h2 class="font-editorial text-3xl text-white">What Students Say</h2>
+
+      <div class="reviews-marquee -mx-4 px-4 py-1">
+        <div class="reviews-track">
+          <!-- Set 1 -->
+          <div class="surface-card rounded-md p-4 w-[270px] shrink-0 space-y-2.5">
+            <div class="text-[#e5b449] text-sm tracking-widest">★★★★★</div>
+            <p class="text-xs text-gray-300 leading-relaxed">“Pehle SMC aur ICT ke chakkar mein chart poora bhar jata tha. ARC ke baad sirf 2–3 calculated levels se clarity mil gayi.”</p>
+            <div class="text-xs font-semibold text-white">Siddharth Nair</div>
+          </div>
+
+          <div class="surface-card rounded-md p-4 w-[270px] shrink-0 space-y-2.5">
+            <div class="text-[#e5b449] text-sm tracking-widest">★★★★<span class="text-white/25">★</span></div>
+            <p class="text-xs text-gray-300 leading-relaxed">“Live sessions kaafi practical hain. Sirf theory nahi, real chart pe Exhaustion Zone kaise banta hai woh clear hua.”</p>
+            <div class="text-xs font-semibold text-white">Sneha Kulkarni</div>
+          </div>
+
+          <div class="surface-card rounded-md p-4 w-[270px] shrink-0 space-y-2.5">
+            <div class="text-[#e5b449] text-sm tracking-widest">★★★★★</div>
+            <p class="text-xs text-gray-300 leading-relaxed">“No fluff, no unnecessary indicators. The mathematical approach to projections actually makes execution disciplined.”</p>
+            <div class="text-xs font-semibold text-white">Priya Iyer</div>
+          </div>
+
+          <div class="surface-card rounded-md p-4 w-[270px] shrink-0 space-y-2.5">
+            <div class="text-[#e5b449] text-sm tracking-widest">★★★<span class="text-white/25">★★</span></div>
+            <p class="text-xs text-gray-300 leading-relaxed">“Content solid hai, par recordings na hone se agar session miss ho jaye toh cover karna thoda mushkil hota hai.”</p>
+            <div class="text-xs font-semibold text-white">Rahul Deshmukh</div>
+          </div>
+
+          <div class="surface-card rounded-md p-4 w-[270px] shrink-0 space-y-2.5">
+            <div class="text-[#e5b449] text-sm tracking-widest">★★★★<span class="text-white/25">★</span></div>
+            <p class="text-xs text-gray-300 leading-relaxed">“The CSF entry module helped me cut down impulsive entries and keep stop-losses much tighter on intraday setups.”</p>
+            <div class="text-xs font-semibold text-white">Amit Verma</div>
+          </div>
+
+          <div class="surface-card rounded-md p-4 w-[270px] shrink-0 space-y-2.5">
+            <div class="text-[#e5b449] text-sm tracking-widest">★★★★★</div>
+            <p class="text-xs text-gray-300 leading-relaxed">“Simple rules and zero guesswork. Telegram group discussion keeps you updated whenever market conditions shift.”</p>
+            <div class="text-xs font-semibold text-white">Harshvardhan Joshi</div>
+          </div>
+
+          <!-- Duplicate Set for Seamless Loop -->
+          <div class="surface-card rounded-md p-4 w-[270px] shrink-0 space-y-2.5">
+            <div class="text-[#e5b449] text-sm tracking-widest">★★★★★</div>
+            <p class="text-xs text-gray-300 leading-relaxed">“Pehle SMC aur ICT ke chakkar mein chart poora bhar jata tha. ARC ke baad sirf 2–3 calculated levels se clarity mil gayi.”</p>
+            <div class="text-xs font-semibold text-white">Siddharth Nair</div>
+          </div>
+
+          <div class="surface-card rounded-md p-4 w-[270px] shrink-0 space-y-2.5">
+            <div class="text-[#e5b449] text-sm tracking-widest">★★★★<span class="text-white/25">★</span></div>
+            <p class="text-xs text-gray-300 leading-relaxed">“Live sessions kaafi practical hain. Sirf theory nahi, real chart pe Exhaustion Zone kaise banta hai woh clear hua.”</p>
+            <div class="text-xs font-semibold text-white">Sneha Kulkarni</div>
+          </div>
+
+          <div class="surface-card rounded-md p-4 w-[270px] shrink-0 space-y-2.5">
+            <div class="text-[#e5b449] text-sm tracking-widest">★★★★★</div>
+            <p class="text-xs text-gray-300 leading-relaxed">“No fluff, no unnecessary indicators. The mathematical approach to projections actually makes execution disciplined.”</p>
+            <div class="text-xs font-semibold text-white">Priya Iyer</div>
+          </div>
+
+          <div class="surface-card rounded-md p-4 w-[270px] shrink-0 space-y-2.5">
+            <div class="text-[#e5b449] text-sm tracking-widest">★★★<span class="text-white/25">★★</span></div>
+            <p class="text-xs text-gray-300 leading-relaxed">“Content solid hai, par recordings na hone se agar session miss ho jaye toh cover karna thoda mushkil hota hai.”</p>
+            <div class="text-xs font-semibold text-white">Rahul Deshmukh</div>
+          </div>
+
+          <div class="surface-card rounded-md p-4 w-[270px] shrink-0 space-y-2.5">
+            <div class="text-[#e5b449] text-sm tracking-widest">★★★★<span class="text-white/25">★</span></div>
+            <p class="text-xs text-gray-300 leading-relaxed">“The CSF entry module helped me cut down impulsive entries and keep stop-losses much tighter on intraday setups.”</p>
+            <div class="text-xs font-semibold text-white">Amit Verma</div>
+          </div>
+
+          <div class="surface-card rounded-md p-4 w-[270px] shrink-0 space-y-2.5">
+            <div class="text-[#e5b449] text-sm tracking-widest">★★★★★</div>
+            <p class="text-xs text-gray-300 leading-relaxed">“Simple rules and zero guesswork. Telegram group discussion keeps you updated whenever market conditions shift.”</p>
+            <div class="text-xs font-semibold text-white">Harshvardhan Joshi</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Pricing Section -->
-    <section id="pricing" class="surface-card rounded-lg p-6 space-y-4 border border-[#4f2800]">
+    <section id="pricing" class="scroll-reveal surface-card rounded-lg p-6 space-y-4 border border-[#4f2800]">
       <div class="flex items-center justify-between gap-2">
         <div class="text-xs tracking-[0.2em] text-[#e5b449] uppercase">Enrollment</div>
         <span class="text-[10px] font-semibold tracking-[0.16em] px-2.5 py-1 rounded-full bg-[#e5b449]/15 border border-[#e5b449]/40 text-[#e5b449] uppercase">60% Off</span>
@@ -503,7 +742,7 @@
     </section>
 
     <!-- Interactive FAQ Accordion Section (All 6 Items) -->
-    <section id="faq" class="space-y-4">
+    <section id="faq" class="scroll-reveal space-y-4">
       <div class="flex items-center gap-3 text-xs tracking-[0.22em] text-[#e5b449] uppercase">
         <span class="w-8 h-px bg-[#d6a237]"></span>
         <span>FAQ</span>
@@ -574,7 +813,7 @@
     </section>
 
     <!-- Contact Us Footer -->
-    <footer id="contact" class="surface-card rounded-lg p-5 space-y-3 text-sm text-gray-300">
+    <footer id="contact" class="scroll-reveal surface-card rounded-lg p-5 space-y-3 text-sm text-gray-300">
       <div class="text-xs tracking-[0.2em] text-[#e5b449] uppercase">Contact Us</div>
       <div class="space-y-2">
         <div class="flex items-center justify-between gap-2 border-b border-white/10 pb-2">
@@ -623,10 +862,8 @@
   <div id="toast" class="fixed bottom-24 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-md bg-[#1c1610] border border-[#e5b449]/60 text-xs text-[#f3d286] shadow-xl hidden"></div>
 
   <script>
-    // Replace this placeholder with your live public Razorpay Payment Link URL.
-    // Set your private Telegram group invite link inside Razorpay Dashboard -> After Payment Redirect.
-    // Do NOT put any private Telegram invite link or Razorpay secret key in this HTML file.
-    const RAZORPAY_PAYMENT_LINK = "https://rzp.io/l/YOUR_PAYMENT_LINK";
+    // Live Razorpay Payment Link
+    const RAZORPAY_PAYMENT_LINK = "https://rzp.io/rzp/f84xBvX";
 
     // Slide-out drawer logic
     const drawerOverlay = document.getElementById("drawerOverlay");
@@ -642,6 +879,34 @@
     document.querySelectorAll(".drawer-link").forEach((link) => {
       link.addEventListener("click", () => drawerOverlay.classList.add("hidden"));
     });
+
+    // Repeatable Hero Right-to-Left Animation on Scroll
+    const heroSection = document.getElementById("heroSection");
+    const heroItems = heroSection.querySelectorAll(".rtl-anim");
+    const heroObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          heroItems.forEach((el) => {
+            el.classList.remove("run-rtl");
+            void el.offsetWidth;
+            el.classList.add("run-rtl");
+          });
+        }
+      });
+    }, { threshold: 0.2 });
+    heroObserver.observe(heroSection);
+
+    // Repeatable Section Scroll Reveal Animation
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.remove("run-reveal");
+          void entry.target.offsetWidth;
+          entry.target.classList.add("run-reveal");
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll(".scroll-reveal").forEach((el) => revealObserver.observe(el));
 
     // Interactive FAQ accordion
     document.querySelectorAll(".faq-toggle").forEach((btn) => {
