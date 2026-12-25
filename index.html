@@ -39,6 +39,11 @@
       border: 1px solid rgba(214, 162, 55, 0.16);
     }
 
+    .contact-card {
+      background: #050505;
+      border: 1px solid rgba(214, 162, 55, 0.22);
+    }
+
     /* Gold CTA with periodic flash/shimmer */
     .gold-cta {
       position: relative;
@@ -79,14 +84,14 @@
       transform: scale(0.98);
     }
 
-    /* Repeatable Hero Right-to-Left Animation */
+    /* Repeatable Right-to-Left Animation (Hero + Section Headers) */
     .rtl-anim {
       opacity: 1;
       transform: translateX(0);
     }
 
     .rtl-anim.run-rtl {
-      animation: heroSlideRTL 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation: slideRTL 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
     .delay-1 { animation-delay: 0.04s !important; }
@@ -95,10 +100,10 @@
     .delay-4 { animation-delay: 0.34s !important; }
     .delay-5 { animation-delay: 0.44s !important; }
 
-    @keyframes heroSlideRTL {
+    @keyframes slideRTL {
       from {
         opacity: 0;
-        transform: translateX(40px);
+        transform: translateX(36px);
       }
       to {
         opacity: 1;
@@ -166,6 +171,18 @@
       0% { transform: translateX(0); }
       100% { transform: translateX(-50%); }
     }
+
+    /* SVG Candlestick & Drawing Helpers */
+    .candle {
+      transition: opacity 0.18s ease;
+    }
+    .draw-hidden {
+      opacity: 0;
+    }
+    .draw-visible {
+      opacity: 1;
+      transition: opacity 0.35s ease;
+    }
   </style>
 </head>
 <body class="min-h-screen pb-28 antialiased">
@@ -174,7 +191,15 @@
   <header class="sticky top-0 z-40 backdrop-blur-md bg-[#07090d]/90 border-b border-[#4f2800]/70">
     <div class="max-w-md mx-auto px-4 h-16 flex items-center justify-between">
       <a href="#top" class="flex items-center gap-3">
-        <img src="./logo.png" alt="KarancyFx Logo" class="w-10 h-10 rounded-md border border-[#4f2800] object-contain bg-[#1c140d] shrink-0" />
+        <img src="./logo.png" alt="KarancyFx Logo"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+          class="w-10 h-10 rounded-md border border-[#4f2800] object-contain bg-[#1c140d] shrink-0" />
+        <div class="hidden w-10 h-10 rounded-md border border-[#4f2800] bg-[#1c140d] shrink-0 items-center justify-center" aria-hidden="true">
+          <svg viewBox="0 0 24 24" class="w-6 h-6" fill="none" stroke="#e5b449" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M7 17V7h10" />
+            <path d="M7 17l10-10" />
+          </svg>
+        </div>
         <span class="text-sm font-semibold tracking-[0.22em] text-[#e5b449] uppercase">KarancyFx</span>
       </a>
       <button id="menuOpenBtn" type="button" aria-label="Open menu"
@@ -190,7 +215,15 @@
     <div class="max-w-md mx-auto h-full bg-[#07090d] border-x border-[#4f2800]/60 flex flex-col">
       <div class="px-4 h-16 flex items-center justify-between border-b border-[#4f2800]/60">
         <div class="flex items-center gap-3">
-          <img src="./logo.png" alt="KarancyFx Logo" class="w-10 h-10 rounded-md border border-[#4f2800] object-contain bg-[#1c140d] shrink-0" />
+          <img src="./logo.png" alt="KarancyFx Logo"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+            class="w-10 h-10 rounded-md border border-[#4f2800] object-contain bg-[#1c140d] shrink-0" />
+          <div class="hidden w-10 h-10 rounded-md border border-[#4f2800] bg-[#1c140d] shrink-0 items-center justify-center" aria-hidden="true">
+            <svg viewBox="0 0 24 24" class="w-6 h-6" fill="none" stroke="#e5b449" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M7 17V7h10" />
+              <path d="M7 17l10-10" />
+            </svg>
+          </div>
           <span class="text-sm font-semibold tracking-[0.22em] text-[#e5b449] uppercase">KarancyFx</span>
         </div>
         <button id="menuCloseBtn" type="button" aria-label="Close menu"
@@ -232,7 +265,7 @@
   <main id="top" class="max-w-md mx-auto px-4 pt-9 space-y-11">
 
     <!-- Hero Section (Right-to-Left Repeatable Animation) -->
-    <section id="heroSection" class="space-y-4">
+    <section class="rtl-group space-y-4">
       <div class="rtl-anim run-rtl delay-1 flex items-center gap-3 text-xs font-medium tracking-[0.22em] text-[#e5b449] uppercase">
         <span class="w-8 h-px bg-[#d6a237]"></span>
         <span>KarancyFx Presents</span>
@@ -267,10 +300,22 @@
           Pure Calculation. Zero Noise.
         </h2>
         <div class="grid grid-cols-2 gap-2.5">
-          <div class="rounded-md bg-white/[0.03] border border-white/10 py-3 px-2 text-center text-sm text-gray-400 line-through">No SMC</div>
-          <div class="rounded-md bg-white/[0.03] border border-white/10 py-3 px-2 text-center text-sm text-gray-400 line-through">No ICT</div>
-          <div class="rounded-md bg-white/[0.03] border border-white/10 py-3 px-2 text-center text-sm text-gray-400 line-through">No Trendlines</div>
-          <div class="rounded-md bg-white/[0.03] border border-white/10 py-3 px-2 text-center text-sm text-gray-400 line-through">No Complicated Structures</div>
+          <div class="rounded-md bg-white/[0.03] border border-white/10 py-3 px-2 flex items-center justify-center gap-1.5 text-sm text-gray-400">
+            <span class="text-[#e5b449] text-xs font-bold leading-none" aria-hidden="true">&#10005;</span>
+            <span class="line-through">SMC / ICT</span>
+          </div>
+          <div class="rounded-md bg-white/[0.03] border border-white/10 py-3 px-2 flex items-center justify-center gap-1.5 text-sm text-gray-400">
+            <span class="text-[#e5b449] text-xs font-bold leading-none" aria-hidden="true">&#10005;</span>
+            <span class="line-through">FVG / Orderblock</span>
+          </div>
+          <div class="rounded-md bg-white/[0.03] border border-white/10 py-3 px-2 flex items-center justify-center gap-1.5 text-sm text-gray-400">
+            <span class="text-[#e5b449] text-xs font-bold leading-none" aria-hidden="true">&#10005;</span>
+            <span class="line-through">Support Resistance</span>
+          </div>
+          <div class="rounded-md bg-white/[0.03] border border-white/10 py-3 px-2 flex items-center justify-center gap-1.5 text-sm text-gray-400">
+            <span class="text-[#e5b449] text-xs font-bold leading-none" aria-hidden="true">&#10005;</span>
+            <span class="line-through">Complicated Structure</span>
+          </div>
         </div>
         <div class="rounded-md bg-[#d6a237]/10 border border-[#d6a237]/35 px-4 py-3 text-center text-sm font-semibold text-[#f3d286]">
           Built purely on mathematical price calculations.
@@ -278,11 +323,103 @@
       </div>
     </section>
 
-    <!-- Two Stacked EXAMPLE Concept Cards (EXACT AS-IT-IS) -->
-    <section class="space-y-6">
+    <!-- Program Snapshot (2x2 Overview Grid with Header) -->
+    <section class="scroll-reveal space-y-4">
+      <div class="rtl-group space-y-2">
+        <div class="rtl-anim delay-1 flex items-center gap-3 text-xs tracking-[0.22em] text-[#e5b449] uppercase">
+          <span class="w-8 h-px bg-[#d6a237]"></span>
+          <span>Program Snapshot</span>
+        </div>
+        <h2 class="rtl-anim delay-2 font-editorial text-3xl text-white">Mentorship at a Glance</h2>
+      </div>
+
+      <div class="grid grid-cols-2 surface-card rounded-lg overflow-hidden divide-x divide-y divide-white/10">
+        <div class="p-4">
+          <div class="text-[10px] tracking-[0.2em] text-gray-400 uppercase">Duration</div>
+          <div class="text-lg font-editorial leading-snug text-white mt-1">2–3 Weeks</div>
+        </div>
+        <div class="p-4">
+          <div class="text-[10px] tracking-[0.2em] text-gray-400 uppercase">Mentorship</div>
+          <div class="text-lg font-editorial leading-snug text-white mt-1">Small Batch (2–4 Students)</div>
+        </div>
+        <div class="p-4">
+          <div class="text-[10px] tracking-[0.2em] text-gray-400 uppercase">Format</div>
+          <div class="text-lg font-editorial leading-snug text-white mt-1">Only Live</div>
+        </div>
+        <div class="p-4">
+          <div class="text-[10px] tracking-[0.2em] text-gray-400 uppercase">Community</div>
+          <div class="text-lg font-editorial leading-snug text-white mt-1">Telegram Lifetime Mentorship Group</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Curriculum (Modules 01–06) -->
+    <section id="curriculum" class="scroll-reveal space-y-4">
+      <div class="rtl-group space-y-3">
+        <div class="rtl-anim delay-1 flex items-center gap-3 text-xs tracking-[0.22em] text-[#e5b449] uppercase">
+          <span class="w-8 h-px bg-[#d6a237]"></span>
+          <span>The Curriculum</span>
+        </div>
+        <h2 class="rtl-anim delay-2 font-editorial text-4xl text-white">What You Will Learn</h2>
+        <p class="rtl-anim delay-3 text-sm text-gray-400 leading-relaxed">
+          Six focused modules covering market structure, equidistant projection levels, reversal setups and concepts, entry confirmation, and risk management.
+        </p>
+      </div>
+
+      <div class="space-y-3 pt-1">
+        <article class="surface-card rounded-md p-5 space-y-2 hover:border-[#d6a237]/40 transition-colors">
+          <div class="text-xs font-semibold tracking-[0.2em] text-[#e5b449]">01</div>
+          <h3 class="font-editorial text-2xl text-white">Market Structure</h3>
+          <p class="text-sm text-gray-400 leading-relaxed">Read market structure with supply and demand, and identify fake CHoCH using calculated Fibonacci levels.</p>
+        </article>
+
+        <article class="surface-card rounded-md p-5 space-y-2 hover:border-[#d6a237]/40 transition-colors">
+          <div class="text-xs font-semibold tracking-[0.2em] text-[#e5b449]">02</div>
+          <h3 class="font-editorial text-2xl text-white">Equidistant Projection Levels</h3>
+          <p class="text-sm text-gray-400 leading-relaxed">Dividing market structure into equal segments with values that adapt daily; works on every instrument.</p>
+        </article>
+
+        <article class="surface-card rounded-md p-5 space-y-2 hover:border-[#d6a237]/40 transition-colors">
+          <div class="text-xs font-semibold tracking-[0.2em] text-[#e5b449]">03</div>
+          <h3 class="font-editorial text-2xl text-white">Golden Fibonacci Setup</h3>
+          <p class="text-sm text-gray-400 leading-relaxed">Supply/demand exhaustion measurement where adjacent zones merge into key reversal levels; works on every instrument (forex, crypto, stocks, commodities).</p>
+        </article>
+
+        <article class="surface-card rounded-md p-5 space-y-2 hover:border-[#d6a237]/40 transition-colors">
+          <div class="text-xs font-semibold tracking-[0.2em] text-[#e5b449]">04</div>
+          <h3 class="font-editorial text-2xl text-white">Phantom Zone Concept</h3>
+          <p class="text-sm text-gray-400 leading-relaxed">Uncover hidden market moves and plan execution accordingly—mapping reaction zones where price is likely to respond.</p>
+        </article>
+
+        <article class="surface-card rounded-md p-5 space-y-2 hover:border-[#d6a237]/40 transition-colors">
+          <div class="text-xs font-semibold tracking-[0.2em] text-[#e5b449]">05</div>
+          <h3 class="font-editorial text-2xl text-white">Entry Module — CSF (Confirmed Structure Flip)</h3>
+          <p class="text-sm text-gray-400 leading-relaxed">Early structure flip confirmation and execution rules designed to keep stop-losses tight.</p>
+        </article>
+
+        <article class="surface-card rounded-md p-5 space-y-2 hover:border-[#d6a237]/40 transition-colors">
+          <div class="text-xs font-semibold tracking-[0.2em] text-[#e5b449]">06</div>
+          <h3 class="font-editorial text-2xl text-white">Capital Preservation &amp; Risk Management</h3>
+          <p class="text-sm text-gray-400 leading-relaxed">Position sizing, lot calculation, risk-reward structuring, and trading psychology improvement.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Proprietary Frameworks (Between Curriculum and Mentorship Features) -->
+    <section id="frameworks" class="space-y-6">
+      <div class="rtl-group space-y-2">
+        <div class="rtl-anim delay-1 flex items-center gap-3 text-xs tracking-[0.22em] text-[#e5b449] uppercase">
+          <span class="w-8 h-px bg-[#d6a237]"></span>
+          <span>Proprietary Frameworks</span>
+        </div>
+        <h2 class="rtl-anim delay-2 font-editorial text-3xl text-white">Chart Examples</h2>
+        <p class="rtl-anim delay-3 text-sm text-gray-400 leading-relaxed">
+          Visual walkthroughs illustrating how each calculation maps onto price action.
+        </p>
+      </div>
 
       <!-- Card 1: GOLDEN FIBONACCI SETUP • EXAMPLE -->
-      <article class="scroll-reveal surface-card rounded-lg overflow-hidden shadow-2xl shadow-black/50">
+      <article id="cardGoldenFib" class="surface-card rounded-lg overflow-hidden shadow-2xl shadow-black/50">
         <div class="px-4 py-3 border-b border-white/10 flex items-center justify-between bg-[#0b0f16]">
           <div class="flex items-center gap-2.5 text-[11px] font-semibold tracking-[0.15em] text-gray-200 uppercase">
             <span class="flex gap-1.5" aria-hidden="true">
@@ -297,7 +434,7 @@
           </span>
         </div>
 
-        <svg viewBox="0 0 420 260" class="w-full h-auto block bg-[#080b10]" role="img" aria-label="Example chart of Golden Fibonacci Setup showing vertical measurement ladder and two slim adjacent zones merging horizontally into one combined Exhaustion Zones band">
+        <svg viewBox="0 0 380 260" class="w-full h-auto block bg-[#080b10]" role="img" aria-label="Example chart of Golden Fibonacci Setup showing vertical measurement ladder and two slim adjacent zones merging into Exhaustion Zones">
           <!-- Subtle Background Grid -->
           <g stroke="rgba(255,255,255,0.03)" stroke-width="0.7">
             <line x1="14" y1="36" x2="366" y2="36" />
@@ -317,18 +454,7 @@
             <line x1="14" y1="222" x2="366" y2="222" />
           </g>
 
-          <!-- Right-side Price Scale -->
-          <g fill="#6b7280" font-size="7.2" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">
-            <text x="372" y="39">3,750</text>
-            <text x="372" y="57">3,730</text>
-            <text x="372" y="77">3,720</text>
-            <text x="372" y="99">3,701</text>
-            <text x="372" y="141">3,672</text>
-            <text x="372" y="183">3,644</text>
-            <text x="372" y="225">3,612</text>
-          </g>
-
-          <!-- Vertical Supply/Demand Measurement Ladder on Left (x=66..96) -->
+          <!-- Vertical Supply/Demand Measurement Ladder on Left -->
           <rect x="66" y="26" width="30" height="202" fill="rgba(139,94,52,0.10)" stroke="rgba(166,114,66,0.25)" stroke-width="0.6" />
           <g stroke="#9a6431" stroke-width="1">
             <line x1="66" y1="36" x2="96" y2="36" />
@@ -353,50 +479,40 @@
           <rect x="206" y="56" width="84" height="18" fill="rgba(148,163,184,0.22)" stroke="rgba(148,163,184,0.45)" stroke-width="0.7" />
           <rect x="206" y="74" width="84" height="114" fill="rgba(16,185,129,0.16)" stroke="rgba(52,211,153,0.4)" stroke-width="0.7" />
 
-          <!-- Realistic Candlesticks (Editorial Dark-and-Gold Palette) -->
-          <g stroke="#e5b449" stroke-width="0.9">
-            <g fill="#1f2937">
-              <line x1="20" y1="90" x2="20" y2="122" /><rect x="18" y="96" width="4" height="20" rx="0.5" />
-              <line x1="28" y1="110" x2="28" y2="144" /><rect x="26" y="114" width="4" height="22" rx="0.5" />
-              <line x1="36" y1="130" x2="36" y2="162" /><rect x="34" y="134" width="4" height="20" rx="0.5" />
-              <line x1="44" y1="148" x2="44" y2="180" /><rect x="42" y="152" width="4" height="20" rx="0.5" />
-              <line x1="52" y1="168" x2="52" y2="198" /><rect x="50" y="172" width="4" height="18" rx="0.5" />
-              <line x1="60" y1="184" x2="60" y2="212" /><rect x="58" y="188" width="4" height="16" rx="0.5" />
-              <line x1="68" y1="192" x2="68" y2="218" /><rect x="66" y="196" width="4" height="14" rx="0.5" />
-            </g>
-            <g fill="#e5b449">
-              <line x1="78" y1="186" x2="78" y2="214" /><rect x="76" y="190" width="4" height="16" rx="0.5" />
-              <line x1="88" y1="168" x2="88" y2="198" /><rect x="86" y="172" width="4" height="18" rx="0.5" />
-              <line x1="98" y1="150" x2="98" y2="178" /><rect x="96" y="154" width="4" height="18" rx="0.5" />
-              <line x1="108" y1="132" x2="108" y2="160" /><rect x="106" y="136" width="4" height="18" rx="0.5" />
-              <line x1="118" y1="120" x2="118" y2="146" /><rect x="116" y="124" width="4" height="16" rx="0.5" />
-              <line x1="138" y1="118" x2="138" y2="142" /><rect x="136" y="122" width="4" height="14" rx="0.5" />
-              <line x1="156" y1="108" x2="156" y2="136" /><rect x="154" y="114" width="4" height="16" rx="0.5" />
-              <line x1="176" y1="110" x2="176" y2="140" /><rect x="174" y="116" width="4" height="18" rx="0.5" />
-              <line x1="186" y1="92" x2="186" y2="122" /><rect x="184" y="96" width="4" height="20" rx="0.5" />
-              <line x1="196" y1="74" x2="196" y2="102" /><rect x="194" y="78" width="4" height="18" rx="0.5" />
-              <line x1="204" y1="64" x2="204" y2="86" /><rect x="202" y="68" width="4" height="12" rx="0.5" />
-            </g>
-            <g fill="#1f2937">
-              <line x1="128" y1="122" x2="128" y2="146" /><rect x="126" y="126" width="4" height="12" rx="0.5" />
-              <line x1="148" y1="118" x2="148" y2="140" /><rect x="146" y="122" width="4" height="10" rx="0.5" />
-              <line x1="166" y1="114" x2="166" y2="144" /><rect x="164" y="118" width="4" height="18" rx="0.5" />
-            </g>
-            <g fill="#1f2937">
-              <line x1="214" y1="68" x2="214" y2="96" /><rect x="212" y="72" width="4" height="18" rx="0.5" />
-              <line x1="224" y1="84" x2="224" y2="114" /><rect x="222" y="88" width="4" height="20" rx="0.5" />
-              <line x1="234" y1="100" x2="234" y2="132" /><rect x="232" y="106" width="4" height="20" rx="0.5" />
-              <line x1="244" y1="118" x2="244" y2="148" /><rect x="242" y="124" width="4" height="18" rx="0.5" />
-              <line x1="254" y1="136" x2="254" y2="164" /><rect x="252" y="140" width="4" height="18" rx="0.5" />
-              <line x1="264" y1="148" x2="264" y2="174" /><rect x="262" y="152" width="4" height="16" rx="0.5" />
-              <line x1="274" y1="158" x2="274" y2="184" /><rect x="272" y="162" width="4" height="16" rx="0.5" />
-              <line x1="284" y1="168" x2="284" y2="192" /><rect x="282" y="172" width="4" height="14" rx="0.5" />
-            </g>
-            <g fill="#e5b449">
-              <line x1="296" y1="166" x2="296" y2="188" /><rect x="294" y="170" width="4" height="12" rx="0.5" />
-              <line x1="306" y1="156" x2="306" y2="176" /><rect x="304" y="160" width="4" height="10" rx="0.5" />
-              <line x1="316" y1="160" x2="316" y2="180" /><rect x="314" y="164" width="4" height="10" rx="0.5" />
-            </g>
+          <!-- Candlesticks (Animated Left-to-Right via JS) -->
+          <g class="candle-layer" stroke="#e5b449" stroke-width="0.9">
+            <g class="candle" fill="#1f2937"><line x1="20" y1="90" x2="20" y2="122" /><rect x="18" y="96" width="4" height="20" rx="0.5" /></g>
+            <g class="candle" fill="#1f2937"><line x1="28" y1="110" x2="28" y2="144" /><rect x="26" y="114" width="4" height="22" rx="0.5" /></g>
+            <g class="candle" fill="#1f2937"><line x1="36" y1="130" x2="36" y2="162" /><rect x="34" y="134" width="4" height="20" rx="0.5" /></g>
+            <g class="candle" fill="#1f2937"><line x1="44" y1="148" x2="44" y2="180" /><rect x="42" y="152" width="4" height="20" rx="0.5" /></g>
+            <g class="candle" fill="#1f2937"><line x1="52" y1="168" x2="52" y2="198" /><rect x="50" y="172" width="4" height="18" rx="0.5" /></g>
+            <g class="candle" fill="#1f2937"><line x1="60" y1="184" x2="60" y2="212" /><rect x="58" y="188" width="4" height="16" rx="0.5" /></g>
+            <g class="candle" fill="#1f2937"><line x1="68" y1="192" x2="68" y2="218" /><rect x="66" y="196" width="4" height="14" rx="0.5" /></g>
+            <g class="candle" fill="#e5b449"><line x1="78" y1="186" x2="78" y2="214" /><rect x="76" y="190" width="4" height="16" rx="0.5" /></g>
+            <g class="candle" fill="#e5b449"><line x1="88" y1="168" x2="88" y2="198" /><rect x="86" y="172" width="4" height="18" rx="0.5" /></g>
+            <g class="candle" fill="#e5b449"><line x1="98" y1="150" x2="98" y2="178" /><rect x="96" y="154" width="4" height="18" rx="0.5" /></g>
+            <g class="candle" fill="#e5b449"><line x1="108" y1="132" x2="108" y2="160" /><rect x="106" y="136" width="4" height="18" rx="0.5" /></g>
+            <g class="candle" fill="#e5b449"><line x1="118" y1="120" x2="118" y2="146" /><rect x="116" y="124" width="4" height="16" rx="0.5" /></g>
+            <g class="candle" fill="#1f2937"><line x1="128" y1="122" x2="128" y2="146" /><rect x="126" y="126" width="4" height="12" rx="0.5" /></g>
+            <g class="candle" fill="#e5b449"><line x1="138" y1="118" x2="138" y2="142" /><rect x="136" y="122" width="4" height="14" rx="0.5" /></g>
+            <g class="candle" fill="#1f2937"><line x1="148" y1="118" x2="148" y2="140" /><rect x="146" y="122" width="4" height="10" rx="0.5" /></g>
+            <g class="candle" fill="#e5b449"><line x1="156" y1="108" x2="156" y2="136" /><rect x="154" y="114" width="4" height="16" rx="0.5" /></g>
+            <g class="candle" fill="#1f2937"><line x1="166" y1="114" x2="166" y2="144" /><rect x="164" y="118" width="4" height="18" rx="0.5" /></g>
+            <g class="candle" fill="#e5b449"><line x1="176" y1="110" x2="176" y2="140" /><rect x="174" y="116" width="4" height="18" rx="0.5" /></g>
+            <g class="candle" fill="#e5b449"><line x1="186" y1="92" x2="186" y2="122" /><rect x="184" y="96" width="4" height="20" rx="0.5" /></g>
+            <g class="candle" fill="#e5b449"><line x1="196" y1="74" x2="196" y2="102" /><rect x="194" y="78" width="4" height="18" rx="0.5" /></g>
+            <g class="candle" fill="#e5b449"><line x1="204" y1="64" x2="204" y2="86" /><rect x="202" y="68" width="4" height="12" rx="0.5" /></g>
+            <g class="candle" fill="#1f2937"><line x1="214" y1="68" x2="214" y2="96" /><rect x="212" y="72" width="4" height="18" rx="0.5" /></g>
+            <g class="candle" fill="#1f2937"><line x1="224" y1="84" x2="224" y2="114" /><rect x="222" y="88" width="4" height="20" rx="0.5" /></g>
+            <g class="candle" fill="#1f2937"><line x1="234" y1="100" x2="234" y2="132" /><rect x="232" y="106" width="4" height="20" rx="0.5" /></g>
+            <g class="candle" fill="#1f2937"><line x1="244" y1="118" x2="244" y2="148" /><rect x="242" y="124" width="4" height="18" rx="0.5" /></g>
+            <g class="candle" fill="#1f2937"><line x1="254" y1="136" x2="254" y2="164" /><rect x="252" y="140" width="4" height="18" rx="0.5" /></g>
+            <g class="candle" fill="#1f2937"><line x1="264" y1="148" x2="264" y2="174" /><rect x="262" y="152" width="4" height="16" rx="0.5" /></g>
+            <g class="candle" fill="#1f2937"><line x1="274" y1="158" x2="274" y2="184" /><rect x="272" y="162" width="4" height="16" rx="0.5" /></g>
+            <g class="candle" fill="#1f2937"><line x1="284" y1="168" x2="284" y2="192" /><rect x="282" y="172" width="4" height="14" rx="0.5" /></g>
+            <g class="candle" fill="#e5b449"><line x1="296" y1="166" x2="296" y2="188" /><rect x="294" y="170" width="4" height="12" rx="0.5" /></g>
+            <g class="candle" fill="#e5b449"><line x1="306" y1="156" x2="306" y2="176" /><rect x="304" y="160" width="4" height="10" rx="0.5" /></g>
+            <g class="candle" fill="#e5b449"><line x1="316" y1="160" x2="316" y2="180" /><rect x="314" y="164" width="4" height="10" rx="0.5" /></g>
           </g>
         </svg>
 
@@ -406,7 +522,7 @@
       </article>
 
       <!-- Card 2: PHANTOM ZONE CONCEPT • EXAMPLE -->
-      <article class="scroll-reveal surface-card rounded-lg overflow-hidden shadow-2xl shadow-black/50">
+      <article id="cardPhantom" class="surface-card rounded-lg overflow-hidden shadow-2xl shadow-black/50">
         <div class="px-4 py-3 border-b border-white/10 flex items-center justify-between bg-[#0b0f16]">
           <div class="flex items-center gap-2.5 text-[11px] font-semibold tracking-[0.15em] text-gray-200 uppercase">
             <span class="flex gap-1.5" aria-hidden="true">
@@ -421,7 +537,7 @@
           </span>
         </div>
 
-        <svg viewBox="0 0 420 250" class="w-full h-auto block bg-[#080b10]" role="img" aria-label="Example chart of Phantom Zone Concept with 6 equidistant projection lines, three yellow highlight boxes aligned above and below lines, grey stop-loss bands, and emerald-green target room boxes">
+        <svg viewBox="0 0 380 250" class="w-full h-auto block bg-[#080b10]" role="img" aria-label="Example chart of Phantom Zone Concept with 6 equidistant projection lines and three reaction boxes">
           <!-- Subtle Background Grid -->
           <g stroke="rgba(255,255,255,0.035)" stroke-width="0.7">
             <line x1="12" y1="30" x2="366" y2="30" />
@@ -442,22 +558,6 @@
             <line x1="16" y1="216" x2="364" y2="216" />
           </g>
 
-          <!-- Right-Side Price Scale (3,840.00 down to 3,730.00) -->
-          <g fill="#6b7280" font-size="7.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">
-            <text x="371" y="32">3,840.00</text>
-            <text x="371" y="48">3,830.00</text>
-            <text x="371" y="66">3,820.00</text>
-            <text x="371" y="84">3,810.00</text>
-            <text x="371" y="102">3,800.00</text>
-            <text x="371" y="120">3,790.00</text>
-            <text x="371" y="138">3,780.00</text>
-            <text x="371" y="156">3,770.00</text>
-            <text x="371" y="174">3,760.00</text>
-            <text x="371" y="192">3,750.00</text>
-            <text x="371" y="210">3,740.00</text>
-            <text x="371" y="226">3,730.00</text>
-          </g>
-
           <!-- SETUP 1: Upper SHORT on line y=72 -->
           <rect x="72" y="58" width="26" height="14" fill="rgba(229,180,73,0.35)" stroke="#eab94d" stroke-width="0.9" />
           <rect x="98" y="58" width="60" height="14" fill="rgba(148,163,184,0.22)" stroke="rgba(148,163,184,0.45)" stroke-width="0.7" />
@@ -473,176 +573,193 @@
           <rect x="298" y="180" width="44" height="16" fill="rgba(148,163,184,0.22)" stroke="rgba(148,163,184,0.45)" stroke-width="0.7" />
           <rect x="298" y="108" width="44" height="72" fill="rgba(16,185,129,0.16)" stroke="rgba(52,211,153,0.4)" stroke-width="0.7" />
 
-          <!-- Realistic Price Action Candlesticks (Editorial Dark-and-Gold Palette) -->
-          <g stroke="#e5b449" stroke-width="0.9">
-            <g fill="#e5b449">
-              <line x1="22" y1="154" x2="22" y2="170" /><rect x="20" y="158" width="4" height="8" rx="0.5" />
-              <line x1="30" y1="146" x2="30" y2="162" /><rect x="28" y="150" width="4" height="8" rx="0.5" />
-              <line x1="38" y1="138" x2="38" y2="156" /><rect x="36" y="142" width="4" height="10" rx="0.5" />
-              <line x1="54" y1="134" x2="54" y2="150" /><rect x="52" y="138" width="4" height="8" rx="0.5" />
-              <line x1="62" y1="118" x2="62" y2="140" /><rect x="60" y="122" width="4" height="14" rx="0.5" />
-              <line x1="70" y1="98" x2="70" y2="124" /><rect x="68" y="104" width="4" height="18" rx="0.5" />
-              <line x1="78" y1="80" x2="78" y2="106" /><rect x="76" y="84" width="4" height="18" rx="0.5" />
-              <line x1="86" y1="68" x2="86" y2="88" /><rect x="84" y="72" width="4" height="12" rx="0.5" />
-              <line x1="94" y1="59" x2="94" y2="75" /><rect x="92" y="62" width="4" height="10" rx="0.5" />
-            </g>
-            <g fill="#1f2937">
-              <line x1="46" y1="138" x2="46" y2="152" /><rect x="44" y="141" width="4" height="7" rx="0.5" />
-              <line x1="102" y1="68" x2="102" y2="96" /><rect x="100" y="72" width="4" height="20" rx="0.5" />
-              <line x1="110" y1="90" x2="110" y2="122" /><rect x="108" y="92" width="4" height="24" rx="0.5" />
-              <line x1="118" y1="114" x2="118" y2="146" /><rect x="116" y="116" width="4" height="24" rx="0.5" />
-              <line x1="126" y1="138" x2="126" y2="164" /><rect x="124" y="140" width="4" height="18" rx="0.5" />
-              <line x1="150" y1="154" x2="150" y2="178" /><rect x="148" y="158" width="4" height="16" rx="0.5" />
-              <line x1="156" y1="168" x2="156" y2="182" /><rect x="154" y="172" width="4" height="8" rx="0.5" />
-            </g>
-            <g fill="#e5b449">
-              <line x1="134" y1="146" x2="134" y2="164" /><rect x="132" y="150" width="4" height="10" rx="0.5" />
-              <line x1="142" y1="148" x2="142" y2="162" /><rect x="140" y="152" width="4" height="8" rx="0.5" />
-              <line x1="164" y1="152" x2="164" y2="178" /><rect x="162" y="156" width="4" height="18" rx="0.5" />
-              <line x1="172" y1="128" x2="172" y2="158" /><rect x="170" y="132" width="4" height="24" rx="0.5" />
-              <line x1="180" y1="106" x2="180" y2="134" /><rect x="178" y="110" width="4" height="22" rx="0.5" />
-              <line x1="188" y1="95" x2="188" y2="112" /><rect x="186" y="98" width="4" height="12" rx="0.5" />
-            </g>
-            <g fill="#1f2937">
-              <line x1="196" y1="100" x2="196" y2="128" /><rect x="194" y="104" width="4" height="20" rx="0.5" />
-              <line x1="204" y1="122" x2="204" y2="148" /><rect x="202" y="124" width="4" height="18" rx="0.5" />
-              <line x1="220" y1="136" x2="220" y2="162" /><rect x="218" y="140" width="4" height="18" rx="0.5" />
-              <line x1="228" y1="154" x2="228" y2="178" /><rect x="226" y="158" width="4" height="16" rx="0.5" />
-              <line x1="238" y1="168" x2="238" y2="182" /><rect x="236" y="172" width="4" height="8" rx="0.5" />
-            </g>
-            <g fill="#e5b449">
-              <line x1="212" y1="130" x2="212" y2="146" /><rect x="210" y="134" width="4" height="9" rx="0.5" />
-              <line x1="246" y1="146" x2="246" y2="178" /><rect x="244" y="150" width="4" height="22" rx="0.5" />
-              <line x1="254" y1="124" x2="254" y2="152" /><rect x="252" y="128" width="4" height="22" rx="0.5" />
-            </g>
-            <g fill="#1f2937">
-              <line x1="262" y1="126" x2="262" y2="152" /><rect x="260" y="128" width="4" height="20" rx="0.5" />
-              <line x1="270" y1="146" x2="270" y2="172" /><rect x="268" y="148" width="4" height="20" rx="0.5" />
-              <line x1="278" y1="164" x2="278" y2="184" /><rect x="276" y="168" width="4" height="12" rx="0.5" />
-              <line x1="286" y1="176" x2="286" y2="195" /><rect x="284" y="180" width="4" height="11" rx="0.5" />
-              <line x1="292" y1="182" x2="292" y2="194" /><rect x="290" y="184" width="4" height="8" rx="0.5" />
-            </g>
-            <g fill="#e5b449">
-              <line x1="300" y1="162" x2="300" y2="188" /><rect x="298" y="166" width="4" height="18" rx="0.5" />
-              <line x1="308" y1="148" x2="308" y2="170" /><rect x="306" y="152" width="4" height="14" rx="0.5" />
-              <line x1="316" y1="136" x2="316" y2="156" /><rect x="314" y="140" width="4" height="12" rx="0.5" />
-              <line x1="324" y1="126" x2="324" y2="146" /><rect x="322" y="130" width="4" height="12" rx="0.5" />
-              <line x1="332" y1="114" x2="332" y2="136" /><rect x="330" y="118" width="4" height="14" rx="0.5" />
-              <line x1="340" y1="106" x2="340" y2="122" /><rect x="338" y="109" width="4" height="10" rx="0.5" />
-            </g>
-            <g fill="#1f2937">
-              <line x1="348" y1="112" x2="348" y2="136" /><rect x="346" y="114" width="4" height="18" rx="0.5" />
-              <line x1="360" y1="124" x2="360" y2="144" /><rect x="358" y="126" width="4" height="14" rx="0.5" />
-            </g>
-            <g fill="#e5b449">
-              <line x1="354" y1="122" x2="354" y2="138" /><rect x="352" y="126" width="4" height="8" rx="0.5" />
-            </g>
+          <!-- Candlesticks (Animated Left-to-Right via JS) -->
+          <g class="candle-layer" stroke="#e5b449" stroke-width="0.9">
+            <g class="candle" fill="#e5b449"><line x1="22" y1="154" x2="22" y2="170" /><rect x="20" y="158" width="4" height="8" rx="0.5" /></g>
+            <g class="candle" fill="#e5b449"><line x1="30" y1="146" x2="30" y2="162" /><rect x="28" y="150" width="4" height="8" rx="0.5" /></g>
+            <g class="candle" fill="#e5b449"><line x1="38" y1="138" x2="38" y2="156" /><rect x="36" y="142" width="4" height="10" rx="0.5" /></g>
+            <g class="candle" fill="#1f2937"><line x1="46" y1="138" x2="46" y2="152" /><rect x="44" y="141" width="4" height="7" rx="0.5" /></g>
+            <g class="candle" fill="#e5b449"><line x1="54" y1="134" x2="54" y2="150" /><rect x="52" y="138" width="4" height="8" rx="0.5" /></g>
+            <g class="candle" fill="#e5b449"><line x1="62" y1="118" x2="62" y2="140" /><rect x="60" y="122" width="4" height="14" rx="0.5" /></g>
+            <g class="candle" fill="#e5b449"><line x1="70" y1="98" x2="70" y2="124" /><rect x="68" y="104" width="4" height="18" rx="0.5" /></g>
+            <g class="candle" fill="#e5b449"><line x1="78" y1="80" x2="78" y2="106" /><rect x="76" y="84" width="4" height="18" rx="0.5" /></g>
+            <g class="candle" fill="#e5b449"><line x1="86" y1="68" x2="86" y2="88" /><rect x="84" y="72" width="4" height="12" rx="0.5" /></g>
+            <g class="candle" fill="#e5b449"><line x1="94" y1="59" x2="94" y2="75" /><rect x="92" y="62" width="4" height="10" rx="0.5" /></g>
+            <g class="candle" fill="#1f2937"><line x1="102" y1="68" x2="102" y2="96" /><rect x="100" y="72" width="4" height="20" rx="0.5" /></g>
+            <g class="candle" fill="#1f2937"><line x1="110" y1="90" x2="110" y2="122" /><rect x="108" y="92" width="4" height="24" rx="0.5" /></g>
+            <g class="candle" fill="#1f2937"><line x1="118" y1="114" x2="118" y2="146" /><rect x="116" y="116" width="4" height="24" rx="0.5" /></g>
+            <g class="candle" fill="#1f2937"><line x1="126" y1="138" x2="126" y2="164" /><rect x="124" y="140" width="4" height="18" rx="0.5" /></g>
+            <g class="candle" fill="#e5b449"><line x1="134" y1="146" x2="134" y2="164" /><rect x="132" y="150" width="4" height="10" rx="0.5" /></g>
+            <g class="candle" fill="#e5b449"><line x1="142" y1="148" x2="142" y2="162" /><rect x="140" y="152" width="4" height="8" rx="0.5" /></g>
+            <g class="candle" fill="#1f2937"><line x1="150" y1="154" x2="150" y2="178" /><rect x="148" y="158" width="4" height="16" rx="0.5" /></g>
+            <g class="candle" fill="#1f2937"><line x1="156" y1="168" x2="156" y2="182" /><rect x="154" y="172" width="4" height="8" rx="0.5" /></g>
+            <g class="candle" fill="#e5b449"><line x1="164" y1="152" x2="164" y2="178" /><rect x="162" y="156" width="4" height="18" rx="0.5" /></g>
+            <g class="candle" fill="#e5b449"><line x1="172" y1="128" x2="172" y2="158" /><rect x="170" y="132" width="4" height="24" rx="0.5" /></g>
+            <g class="candle" fill="#e5b449"><line x1="180" y1="106" x2="180" y2="134" /><rect x="178" y="110" width="4" height="22" rx="0.5" /></g>
+            <g class="candle" fill="#e5b449"><line x1="188" y1="95" x2="188" y2="112" /><rect x="186" y="98" width="4" height="12" rx="0.5" /></g>
+            <g class="candle" fill="#1f2937"><line x1="196" y1="100" x2="196" y2="128" /><rect x="194" y="104" width="4" height="20" rx="0.5" /></g>
+            <g class="candle" fill="#1f2937"><line x1="204" y1="122" x2="204" y2="148" /><rect x="202" y="124" width="4" height="18" rx="0.5" /></g>
+            <g class="candle" fill="#e5b449"><line x1="212" y1="130" x2="212" y2="146" /><rect x="210" y="134" width="4" height="9" rx="0.5" /></g>
+            <g class="candle" fill="#1f2937"><line x1="220" y1="136" x2="220" y2="162" /><rect x="218" y="140" width="4" height="18" rx="0.5" /></g>
+            <g class="candle" fill="#1f2937"><line x1="228" y1="154" x2="228" y2="178" /><rect x="226" y="158" width="4" height="16" rx="0.5" /></g>
+            <g class="candle" fill="#1f2937"><line x1="238" y1="168" x2="238" y2="182" /><rect x="236" y="172" width="4" height="8" rx="0.5" /></g>
+            <g class="candle" fill="#e5b449"><line x1="246" y1="146" x2="246" y2="178" /><rect x="244" y="150" width="4" height="22" rx="0.5" /></g>
+            <g class="candle" fill="#e5b449"><line x1="254" y1="124" x2="254" y2="152" /><rect x="252" y="128" width="4" height="22" rx="0.5" /></g>
+            <g class="candle" fill="#1f2937"><line x1="262" y1="126" x2="262" y2="152" /><rect x="260" y="128" width="4" height="20" rx="0.5" /></g>
+            <g class="candle" fill="#1f2937"><line x1="270" y1="146" x2="270" y2="172" /><rect x="268" y="148" width="4" height="20" rx="0.5" /></g>
+            <g class="candle" fill="#1f2937"><line x1="278" y1="164" x2="278" y2="184" /><rect x="276" y="168" width="4" height="12" rx="0.5" /></g>
+            <g class="candle" fill="#1f2937"><line x1="286" y1="176" x2="286" y2="195" /><rect x="284" y="180" width="4" height="11" rx="0.5" /></g>
+            <g class="candle" fill="#1f2937"><line x1="292" y1="182" x2="292" y2="194" /><rect x="290" y="184" width="4" height="8" rx="0.5" /></g>
+            <g class="candle" fill="#e5b449"><line x1="300" y1="162" x2="300" y2="188" /><rect x="298" y="166" width="4" height="18" rx="0.5" /></g>
+            <g class="candle" fill="#e5b449"><line x1="308" y1="148" x2="308" y2="170" /><rect x="306" y="152" width="4" height="14" rx="0.5" /></g>
+            <g class="candle" fill="#e5b449"><line x1="316" y1="136" x2="316" y2="156" /><rect x="314" y="140" width="4" height="12" rx="0.5" /></g>
+            <g class="candle" fill="#e5b449"><line x1="324" y1="126" x2="324" y2="146" /><rect x="322" y="130" width="4" height="12" rx="0.5" /></g>
+            <g class="candle" fill="#e5b449"><line x1="332" y1="114" x2="332" y2="136" /><rect x="330" y="118" width="4" height="14" rx="0.5" /></g>
+            <g class="candle" fill="#e5b449"><line x1="340" y1="106" x2="340" y2="122" /><rect x="338" y="109" width="4" height="10" rx="0.5" /></g>
+            <g class="candle" fill="#1f2937"><line x1="348" y1="112" x2="348" y2="136" /><rect x="346" y="114" width="4" height="18" rx="0.5" /></g>
+            <g class="candle" fill="#e5b449"><line x1="354" y1="122" x2="354" y2="138" /><rect x="352" y="126" width="4" height="8" rx="0.5" /></g>
+            <g class="candle" fill="#1f2937"><line x1="360" y1="124" x2="360" y2="144" /><rect x="358" y="126" width="4" height="14" rx="0.5" /></g>
           </g>
         </svg>
 
         <p class="px-4 py-3 text-xs text-gray-400 border-t border-white/10 leading-relaxed">
-          Example showing Phantom Zone reaction boxes aligned strictly above and below Equidistant Projection Levels. Educational purposes only.
+          Uncover hidden market moves and plan execution accordingly—mapping reaction zones where price is likely to respond. Educational purposes only.
+        </p>
+      </article>
+
+      <!-- Card 3: DIAMOND PATTERN • EXAMPLE (5-Phase Animation) -->
+      <article id="cardDiamond" class="surface-card rounded-lg overflow-hidden shadow-2xl shadow-black/50">
+        <div class="px-4 py-3 border-b border-white/10 flex items-center justify-between bg-[#0b0f16]">
+          <div class="flex items-center gap-2.5 text-[11px] font-semibold tracking-[0.15em] text-gray-200 uppercase">
+            <span class="flex gap-1.5" aria-hidden="true">
+              <i class="w-2 h-2 rounded-full bg-[#4f2800] inline-block"></i>
+              <i class="w-2 h-2 rounded-full bg-[#9b711c] inline-block"></i>
+              <i class="w-2 h-2 rounded-full bg-[#e5b449] inline-block"></i>
+            </span>
+            <span>Diamond Pattern</span>
+          </div>
+          <span class="text-[10px] font-semibold tracking-[0.18em] px-2.5 py-1 rounded border border-[#4f2800] text-[#e5b449] bg-[#1c1610] uppercase">
+            Example
+          </span>
+        </div>
+
+        <svg viewBox="0 0 380 250" class="w-full h-auto block bg-[#080b10]" role="img" aria-label="Example chart of Diamond Pattern with rising leg, diamond consolidation, measured move tools, exhaustion zone, and rejection candles">
+          <!-- Subtle Background Grid -->
+          <g stroke="rgba(255,255,255,0.03)" stroke-width="0.7">
+            <line x1="12" y1="36" x2="368" y2="36" />
+            <line x1="12" y1="78" x2="368" y2="78" />
+            <line x1="12" y1="120" x2="368" y2="120" />
+            <line x1="12" y1="162" x2="368" y2="162" />
+            <line x1="12" y1="204" x2="368" y2="204" />
+          </g>
+
+          <!-- Phase 2: Diamond Polygon -->
+          <polygon id="diamondPoly" points="108,118 166,84 218,124 160,158"
+            fill="rgba(214,162,55,0.14)" stroke="#d6a237" stroke-width="1.2"
+            stroke-linejoin="round" class="draw-hidden" />
+
+          <!-- Phase 4b: Exhaustion Zone Band -->
+          <g id="diamondExhaustion" class="draw-hidden">
+            <rect x="206" y="42" width="76" height="14" fill="rgba(214,162,55,0.22)" stroke="#d6a237" stroke-width="0.8" />
+            <text x="244" y="51.5" text-anchor="middle" font-size="7" font-weight="600" fill="#f3d286" letter-spacing="0.3">Exhaustion Zone</text>
+          </g>
+
+          <!-- Phase 3: Lower Price Measurement Tool -->
+          <g id="diamondToolLower" stroke="#e5b449" stroke-width="1.3" fill="none" stroke-linecap="round" stroke-linejoin="round" class="draw-hidden">
+            <line x1="88" y1="200" x2="108" y2="200" />
+            <line x1="98" y1="200" x2="98" y2="118" />
+            <line x1="88" y1="118" x2="108" y2="118" />
+            <polyline points="93,125 98,118 103,125" />
+          </g>
+
+          <!-- Phase 4a: Upper Price Measurement Tool -->
+          <g id="diamondToolUpper" stroke="#e5b449" stroke-width="1.3" fill="none" stroke-linecap="round" stroke-linejoin="round" class="draw-hidden">
+            <line x1="194" y1="140" x2="214" y2="140" />
+            <line x1="204" y1="140" x2="204" y2="48" />
+            <line x1="194" y1="48" x2="214" y2="48" />
+            <polyline points="199,55 204,48 209,55" />
+          </g>
+
+          <!-- Phase 1 Candles (up to Diamond end) -->
+          <g id="diamondCandlesPre" stroke="#e5b449" stroke-width="0.9">
+            <g class="candle" fill="#1f2937"><line x1="20" y1="186" x2="20" y2="220" /><rect x="18" y="192" width="4" height="22" rx="0.5" /></g>
+            <g class="candle" fill="#e5b449"><line x1="30" y1="196" x2="30" y2="226" /><rect x="28" y="202" width="4" height="16" rx="0.5" /></g>
+            <g class="candle" fill="#1f2937"><line x1="40" y1="184" x2="40" y2="214" /><rect x="38" y="190" width="4" height="18" rx="0.5" /></g>
+            <g class="candle" fill="#e5b449"><line x1="50" y1="192" x2="50" y2="222" /><rect x="48" y="198" width="4" height="16" rx="0.5" /></g>
+            <g class="candle" fill="#e5b449"><line x1="60" y1="178" x2="60" y2="208" /><rect x="58" y="184" width="4" height="16" rx="0.5" /></g>
+            <g class="candle" fill="#1f2937"><line x1="70" y1="176" x2="70" y2="202" /><rect x="68" y="182" width="4" height="14" rx="0.5" /></g>
+            <g class="candle" fill="#e5b449"><line x1="80" y1="182" x2="80" y2="204" /><rect x="78" y="186" width="4" height="14" rx="0.5" /></g>
+            <g class="candle" fill="#e5b449"><line x1="90" y1="164" x2="90" y2="196" /><rect x="88" y="170" width="4" height="20" rx="0.5" /></g>
+            <g class="candle" fill="#e5b449"><line x1="100" y1="142" x2="100" y2="174" /><rect x="98" y="148" width="4" height="20" rx="0.5" /></g>
+            <g class="candle" fill="#e5b449"><line x1="112" y1="112" x2="112" y2="152" /><rect x="110" y="118" width="4" height="28" rx="0.5" /></g>
+            <g class="candle" fill="#1f2937"><line x1="122" y1="116" x2="122" y2="146" /><rect x="120" y="120" width="4" height="20" rx="0.5" /></g>
+            <g class="candle" fill="#e5b449"><line x1="132" y1="108" x2="132" y2="142" /><rect x="130" y="118" width="4" height="16" rx="0.5" /></g>
+            <g class="candle" fill="#e5b449"><line x1="142" y1="98" x2="142" y2="132" /><rect x="140" y="106" width="4" height="18" rx="0.5" /></g>
+            <g class="candle" fill="#1f2937"><line x1="152" y1="96" x2="152" y2="128" /><rect x="150" y="104" width="4" height="18" rx="0.5" /></g>
+            <g class="candle" fill="#1f2937"><line x1="162" y1="104" x2="162" y2="138" /><rect x="160" y="112" width="4" height="20" rx="0.5" /></g>
+            <g class="candle" fill="#e5b449"><line x1="172" y1="102" x2="172" y2="130" /><rect x="170" y="108" width="4" height="16" rx="0.5" /></g>
+            <g class="candle" fill="#1f2937"><line x1="182" y1="108" x2="182" y2="148" /><rect x="180" y="114" width="4" height="28" rx="0.5" /></g>
+            <g class="candle" fill="#e5b449"><line x1="192" y1="118" x2="192" y2="148" /><rect x="190" y="122" width="4" height="18" rx="0.5" /></g>
+            <g class="candle" fill="#1f2937"><line x1="202" y1="120" x2="202" y2="144" /><rect x="200" y="124" width="4" height="14" rx="0.5" /></g>
+          </g>
+
+          <!-- Phase 5 Candles (Breakout to Exhaustion Zone & Rejection) -->
+          <g id="diamondCandlesPost" stroke="#e5b449" stroke-width="0.9">
+            <g class="candle" fill="#e5b449"><line x1="214" y1="106" x2="214" y2="132" /><rect x="212" y="110" width="4" height="18" rx="0.5" /></g>
+            <g class="candle" fill="#e5b449"><line x1="224" y1="88" x2="224" y2="116" /><rect x="222" y="92" width="4" height="18" rx="0.5" /></g>
+            <g class="candle" fill="#e5b449"><line x1="234" y1="72" x2="234" y2="98" /><rect x="232" y="76" width="4" height="16" rx="0.5" /></g>
+            <g class="candle" fill="#e5b449"><line x1="244" y1="58" x2="244" y2="82" /><rect x="242" y="62" width="4" height="14" rx="0.5" /></g>
+            <g class="candle" fill="#e5b449"><line x1="254" y1="46" x2="254" y2="68" /><rect x="252" y="48" width="4" height="14" rx="0.5" /></g>
+            <g class="candle" fill="#1f2937"><line x1="264" y1="44" x2="264" y2="76" /><rect x="262" y="48" width="4" height="22" rx="0.5" /></g>
+            <g class="candle" fill="#1f2937"><line x1="274" y1="62" x2="274" y2="98" /><rect x="272" y="66" width="4" height="26" rx="0.5" /></g>
+            <g class="candle" fill="#1f2937"><line x1="284" y1="82" x2="284" y2="118" /><rect x="282" y="88" width="4" height="24" rx="0.5" /></g>
+            <g class="candle" fill="#1f2937"><line x1="294" y1="100" x2="294" y2="134" /><rect x="292" y="106" width="4" height="20" rx="0.5" /></g>
+            <g class="candle" fill="#e5b449"><line x1="304" y1="96" x2="304" y2="128" /><rect x="302" y="104" width="4" height="18" rx="0.5" /></g>
+            <g class="candle" fill="#1f2937"><line x1="314" y1="98" x2="314" y2="126" /><rect x="312" y="104" width="4" height="16" rx="0.5" /></g>
+            <g class="candle" fill="#1f2937"><line x1="324" y1="106" x2="324" y2="136" /><rect x="322" y="112" width="4" height="18" rx="0.5" /></g>
+            <g class="candle" fill="#e5b449"><line x1="334" y1="104" x2="334" y2="130" /><rect x="332" y="110" width="4" height="14" rx="0.5" /></g>
+            <g class="candle" fill="#1f2937"><line x1="344" y1="112" x2="344" y2="142" /><rect x="342" y="118" width="4" height="18" rx="0.5" /></g>
+            <g class="candle" fill="#1f2937"><line x1="354" y1="126" x2="354" y2="154" /><rect x="352" y="130" width="4" height="18" rx="0.5" /></g>
+          </g>
+        </svg>
+
+        <p class="px-4 py-3 text-xs text-gray-400 border-t border-white/10 leading-relaxed">
+          A structural formation whose underlying supply or demand is revisited later—allowing you to set targets on open trades or plan reversals from that zone. Educational purposes only.
         </p>
       </article>
     </section>
 
-    <!-- 2x2 Overview Grid (Exact Same Font Size Across All Four Values) -->
-    <section class="scroll-reveal grid grid-cols-2 surface-card rounded-lg overflow-hidden divide-x divide-y divide-white/10">
-      <div class="p-4">
-        <div class="text-[10px] tracking-[0.2em] text-gray-400 uppercase">Duration</div>
-        <div class="text-lg font-editorial leading-snug text-white mt-1">2–3 Weeks</div>
-      </div>
-      <div class="p-4">
-        <div class="text-[10px] tracking-[0.2em] text-gray-400 uppercase">Mentorship</div>
-        <div class="text-lg font-editorial leading-snug text-white mt-1">1-to-1 Mentorship</div>
-      </div>
-      <div class="p-4">
-        <div class="text-[10px] tracking-[0.2em] text-gray-400 uppercase">Format</div>
-        <div class="text-lg font-editorial leading-snug text-white mt-1">Only Live</div>
-      </div>
-      <div class="p-4">
-        <div class="text-[10px] tracking-[0.2em] text-gray-400 uppercase">Community</div>
-        <div class="text-lg font-editorial leading-snug text-white mt-1">Telegram Live Chatting &amp; Discussion Group</div>
-      </div>
-    </section>
-
-    <!-- Curriculum (Modules 01–06) -->
-    <section id="curriculum" class="scroll-reveal space-y-4">
-      <div class="flex items-center gap-3 text-xs tracking-[0.22em] text-[#e5b449] uppercase">
-        <span class="w-8 h-px bg-[#d6a237]"></span>
-        <span>The Curriculum</span>
-      </div>
-      <h2 class="font-editorial text-4xl text-white">What You Will Learn</h2>
-      <p class="text-sm text-gray-400 leading-relaxed">
-        Six focused modules covering market structure, equidistant projection levels, reversal setups and concepts, entry confirmation, and risk management.
-      </p>
-
-      <div class="space-y-3 pt-1">
-        <article class="surface-card rounded-md p-5 space-y-2 hover:border-[#d6a237]/40 transition-colors">
-          <div class="text-xs font-semibold tracking-[0.2em] text-[#e5b449]">01</div>
-          <h3 class="font-editorial text-2xl text-white">Market Structure</h3>
-          <p class="text-sm text-gray-400 leading-relaxed">Identifying continuation and reversal objectively across timeframes.</p>
-        </article>
-
-        <article class="surface-card rounded-md p-5 space-y-2 hover:border-[#d6a237]/40 transition-colors">
-          <div class="text-xs font-semibold tracking-[0.2em] text-[#e5b449]">02</div>
-          <h3 class="font-editorial text-2xl text-white">Equidistant Projection Levels</h3>
-          <p class="text-sm text-gray-400 leading-relaxed">Dividing market structure into equal segments with values that adapt daily; works on every instrument.</p>
-        </article>
-
-        <article class="surface-card rounded-md p-5 space-y-2 hover:border-[#d6a237]/40 transition-colors">
-          <div class="text-xs font-semibold tracking-[0.2em] text-[#e5b449]">03</div>
-          <h3 class="font-editorial text-2xl text-white">Golden Fibonacci Setup</h3>
-          <p class="text-sm text-gray-400 leading-relaxed">Supply/demand exhaustion measurement where adjacent zones merge into key reversal levels; works on every instrument (forex, crypto, stocks, commodities).</p>
-        </article>
-
-        <article class="surface-card rounded-md p-5 space-y-2 hover:border-[#d6a237]/40 transition-colors">
-          <div class="text-xs font-semibold tracking-[0.2em] text-[#e5b449]">04</div>
-          <h3 class="font-editorial text-2xl text-white">Phantom Zone Concept</h3>
-          <p class="text-sm text-gray-400 leading-relaxed">Precision reaction boxes positioned above and below equidistant lines; works on every instrument.</p>
-        </article>
-
-        <article class="surface-card rounded-md p-5 space-y-2 hover:border-[#d6a237]/40 transition-colors">
-          <div class="text-xs font-semibold tracking-[0.2em] text-[#e5b449]">05</div>
-          <h3 class="font-editorial text-2xl text-white">Entry Module — CSF (Confirmed Structure Flip)</h3>
-          <p class="text-sm text-gray-400 leading-relaxed">Early structure flip confirmation and execution rules designed to keep stop-losses tight.</p>
-        </article>
-
-        <article class="surface-card rounded-md p-5 space-y-2 hover:border-[#d6a237]/40 transition-colors">
-          <div class="text-xs font-semibold tracking-[0.2em] text-[#e5b449]">06</div>
-          <h3 class="font-editorial text-2xl text-white">Capital Preservation &amp; Risk Management</h3>
-          <p class="text-sm text-gray-400 leading-relaxed">Position sizing, lot calculation, risk-reward structuring, and trading psychology improvement.</p>
-        </article>
-      </div>
-    </section>
-
     <!-- Mentorship Features -->
     <section id="features" class="scroll-reveal space-y-4">
-      <div class="flex items-center gap-3 text-xs tracking-[0.22em] text-[#e5b449] uppercase">
-        <span class="w-8 h-px bg-[#d6a237]"></span>
-        <span>Mentorship Features</span>
+      <div class="rtl-group space-y-2">
+        <div class="rtl-anim delay-1 flex items-center gap-3 text-xs tracking-[0.22em] text-[#e5b449] uppercase">
+          <span class="w-8 h-px bg-[#d6a237]"></span>
+          <span>Mentorship Features</span>
+        </div>
+        <h2 class="rtl-anim delay-2 font-editorial text-3xl text-white">How the Mentorship Is Delivered</h2>
       </div>
-      <h2 class="font-editorial text-3xl text-white">How the Mentorship Is Delivered</h2>
 
       <div class="space-y-3">
         <div class="surface-card rounded-md p-5 space-y-1.5">
-          <div class="font-semibold text-white">Live Interactive 1-to-1 Sessions</div>
-          <p class="text-sm text-gray-400 leading-relaxed">Direct live sessions focused on chart breakdowns, calculation rules, and personal Q&amp;A.</p>
+          <div class="font-semibold text-white">Live Interactive Sessions (2–4 Students)</div>
+          <p class="text-sm text-gray-400 leading-relaxed">Direct live sessions focused on chart breakdowns, calculation rules, homework reviews, and personal Q&amp;A.</p>
         </div>
         <div class="surface-card rounded-md p-5 space-y-1.5">
-          <div class="font-semibold text-white">Telegram Live Chatting &amp; Discussion Group</div>
-          <p class="text-sm text-gray-400 leading-relaxed">Connect with fellow mentees for real-time discussions, chart reviews, and mentorship updates.</p>
+          <div class="font-semibold text-white">Telegram Lifetime Mentorship Group</div>
+          <p class="text-sm text-gray-400 leading-relaxed">Connect with fellow mentees for real-time discussions, chart reviews, and lifetime updates even after the mentorship ends.</p>
         </div>
       </div>
     </section>
 
     <!-- Student Reviews Marquee (No Sample Review tag | 1x 3★, 2x 4★, 3x 5★) -->
     <section id="reviews" class="scroll-reveal space-y-4">
-      <div class="flex items-center gap-3 text-xs tracking-[0.22em] text-[#e5b449] uppercase">
-        <span class="w-8 h-px bg-[#d6a237]"></span>
-        <span>Student Reviews</span>
+      <div class="rtl-group space-y-2">
+        <div class="rtl-anim delay-1 flex items-center gap-3 text-xs tracking-[0.22em] text-[#e5b449] uppercase">
+          <span class="w-8 h-px bg-[#d6a237]"></span>
+          <span>Student Reviews</span>
+        </div>
+        <h2 class="rtl-anim delay-2 font-editorial text-3xl text-white">What Students Say</h2>
       </div>
-      <h2 class="font-editorial text-3xl text-white">What Students Say</h2>
 
       <div class="reviews-marquee -mx-4 px-4 py-1">
         <div class="reviews-track">
@@ -731,37 +848,79 @@
       </div>
       <h2 class="font-editorial text-3xl text-white leading-snug">ARC — Complete Mentorship</h2>
       <div class="flex items-baseline gap-3">
-        <div class="text-3xl font-medium text-gray-400 line-through">&#8377;25,000</div>
+        <div class="text-4xl font-editorial font-medium text-gray-400 line-through">&#8377;25,000</div>
         <div class="text-xl font-bold text-[#e5b449]">&#8377;9,999</div>
       </div>
-      <p class="text-sm text-gray-400 leading-relaxed">One-time mentorship fee. Includes live 1-to-1 sessions and Telegram Live Chatting &amp; Discussion Group access.</p>
-      <button type="button" data-pay-trigger
-        class="gold-cta w-full py-4 rounded-md font-semibold tracking-[0.2em] uppercase text-sm">
+      <p class="text-sm text-gray-400 leading-relaxed">One-time mentorship fee. Includes live sessions for a small batch of 2–4 students and Telegram Lifetime Mentorship Group access.</p>
+      <a href="https://rzp.io/rzp/f84xBvX" target="_blank" rel="noopener noreferrer"
+        class="gold-cta block text-center w-full py-4 rounded-md font-semibold tracking-[0.2em] uppercase text-sm">
         PAY
-      </button>
+      </a>
     </section>
 
-    <!-- Interactive FAQ Accordion Section (All 6 Items) -->
+    <!-- Interactive FAQ Accordion Section (All 11 Items) -->
     <section id="faq" class="scroll-reveal space-y-4">
-      <div class="flex items-center gap-3 text-xs tracking-[0.22em] text-[#e5b449] uppercase">
-        <span class="w-8 h-px bg-[#d6a237]"></span>
-        <span>FAQ</span>
+      <div class="rtl-group space-y-2">
+        <div class="rtl-anim delay-1 flex items-center gap-3 text-xs tracking-[0.22em] text-[#e5b449] uppercase">
+          <span class="w-8 h-px bg-[#d6a237]"></span>
+          <span>FAQ</span>
+        </div>
+        <h2 class="rtl-anim delay-2 font-editorial text-3xl text-white">Frequently Asked Questions</h2>
       </div>
-      <h2 class="font-editorial text-3xl text-white">Frequently Asked Questions</h2>
 
       <div class="space-y-3" id="faqAccordion">
         <div class="surface-card rounded-md overflow-hidden">
-          <button type="button" class="faq-toggle w-full px-5 py-4 text-left flex items-center justify-between gap-3" aria-expanded="false">
-            <span class="font-semibold text-sm text-white">How are the live mentorship sessions conducted (1-to-1 or group)?</span>
+          <button type="button" class="faq-toggle w-full px-5 py-4 text-left flex items-center justify-between gap-3 bg-transparent" aria-expanded="false">
+            <span class="font-semibold text-sm text-white">How are the live mentorship sessions conducted?</span>
             <span class="faq-icon text-[#e5b449] text-lg leading-none shrink-0">+</span>
           </button>
           <div class="faq-content hidden px-5 pb-4 text-sm text-gray-400 leading-relaxed border-t border-white/5 pt-3">
-            Mentorship sessions are conducted strictly live—either 1-to-1 or in small focused batches of 4 to 5 members so every participant gets direct attention and real-time chart feedback.
+            Sessions are conducted live in small batches of 2–4 students so every participant gets direct attention and real-time chart feedback.
           </div>
         </div>
 
         <div class="surface-card rounded-md overflow-hidden">
-          <button type="button" class="faq-toggle w-full px-5 py-4 text-left flex items-center justify-between gap-3" aria-expanded="false">
+          <button type="button" class="faq-toggle w-full px-5 py-4 text-left flex items-center justify-between gap-3 bg-transparent" aria-expanded="false">
+            <span class="font-semibold text-sm text-white">Do I need prior trading experience before joining?</span>
+            <span class="faq-icon text-[#e5b449] text-lg leading-none shrink-0">+</span>
+          </button>
+          <div class="faq-content hidden px-5 pb-4 text-sm text-gray-400 leading-relaxed border-t border-white/5 pt-3">
+            Having prior knowledge is helpful for better understanding, as this is a relatively advanced mentorship program. However, if you are completely new, foundational reference material will be provided to help you get up to speed.
+          </div>
+        </div>
+
+        <div class="surface-card rounded-md overflow-hidden">
+          <button type="button" class="faq-toggle w-full px-5 py-4 text-left flex items-center justify-between gap-3 bg-transparent" aria-expanded="false">
+            <span class="font-semibold text-sm text-white">What is the duration and structure of each live session?</span>
+            <span class="faq-icon text-[#e5b449] text-lg leading-none shrink-0">+</span>
+          </button>
+          <div class="faq-content hidden px-5 pb-4 text-sm text-gray-400 leading-relaxed border-t border-white/5 pt-3">
+            Each session runs for approximately 1 to 1.5 hours. The first 30 minutes are dedicated to homework review and corrections, followed by the main live lecture.
+          </div>
+        </div>
+
+        <div class="surface-card rounded-md overflow-hidden">
+          <button type="button" class="faq-toggle w-full px-5 py-4 text-left flex items-center justify-between gap-3 bg-transparent" aria-expanded="false">
+            <span class="font-semibold text-sm text-white">In which language are the live sessions conducted?</span>
+            <span class="faq-icon text-[#e5b449] text-lg leading-none shrink-0">+</span>
+          </button>
+          <div class="faq-content hidden px-5 pb-4 text-sm text-gray-400 leading-relaxed border-t border-white/5 pt-3">
+            Live lectures are conducted in Hindi, while all trading terms and terminology are taught in English.
+          </div>
+        </div>
+
+        <div class="surface-card rounded-md overflow-hidden">
+          <button type="button" class="faq-toggle w-full px-5 py-4 text-left flex items-center justify-between gap-3 bg-transparent" aria-expanded="false">
+            <span class="font-semibold text-sm text-white">Will session notes or PDFs be provided?</span>
+            <span class="faq-icon text-[#e5b449] text-lg leading-none shrink-0">+</span>
+          </button>
+          <div class="faq-content hidden px-5 pb-4 text-sm text-gray-400 leading-relaxed border-t border-white/5 pt-3">
+            No. Pre-written notes are not provided—you will need to take your own notes during the live lectures for better retention and practice.
+          </div>
+        </div>
+
+        <div class="surface-card rounded-md overflow-hidden">
+          <button type="button" class="faq-toggle w-full px-5 py-4 text-left flex items-center justify-between gap-3 bg-transparent" aria-expanded="false">
             <span class="font-semibold text-sm text-white">Which instruments and markets does this mentorship cover?</span>
             <span class="faq-icon text-[#e5b449] text-lg leading-none shrink-0">+</span>
           </button>
@@ -771,7 +930,7 @@
         </div>
 
         <div class="surface-card rounded-md overflow-hidden">
-          <button type="button" class="faq-toggle w-full px-5 py-4 text-left flex items-center justify-between gap-3" aria-expanded="false">
+          <button type="button" class="faq-toggle w-full px-5 py-4 text-left flex items-center justify-between gap-3 bg-transparent" aria-expanded="false">
             <span class="font-semibold text-sm text-white">Are session recordings provided?</span>
             <span class="faq-icon text-[#e5b449] text-lg leading-none shrink-0">+</span>
           </button>
@@ -781,7 +940,27 @@
         </div>
 
         <div class="surface-card rounded-md overflow-hidden">
-          <button type="button" class="faq-toggle w-full px-5 py-4 text-left flex items-center justify-between gap-3" aria-expanded="false">
+          <button type="button" class="faq-toggle w-full px-5 py-4 text-left flex items-center justify-between gap-3 bg-transparent" aria-expanded="false">
+            <span class="font-semibold text-sm text-white">What happens if I miss a live session?</span>
+            <span class="faq-icon text-[#e5b449] text-lg leading-none shrink-0">+</span>
+          </button>
+          <div class="faq-content hidden px-5 pb-4 text-sm text-gray-400 leading-relaxed border-t border-white/5 pt-3">
+            Because there are no recordings, you can review missed points during the next homework slot or ask in the group. If you have an emergency and cannot attend, please update the discussion group in advance so the session can be rescheduled after discussing with everyone.
+          </div>
+        </div>
+
+        <div class="surface-card rounded-md overflow-hidden">
+          <button type="button" class="faq-toggle w-full px-5 py-4 text-left flex items-center justify-between gap-3 bg-transparent" aria-expanded="false">
+            <span class="font-semibold text-sm text-white">Will I still have access to the Telegram group after the 2–3 weeks end?</span>
+            <span class="faq-icon text-[#e5b449] text-lg leading-none shrink-0">+</span>
+          </button>
+          <div class="faq-content hidden px-5 pb-4 text-sm text-gray-400 leading-relaxed border-t border-white/5 pt-3">
+            Yes. Once the mentorship ends, you will be added to the Telegram Lifetime Mentorship Group with lifetime access, where future updates will also be shared.
+          </div>
+        </div>
+
+        <div class="surface-card rounded-md overflow-hidden">
+          <button type="button" class="faq-toggle w-full px-5 py-4 text-left flex items-center justify-between gap-3 bg-transparent" aria-expanded="false">
             <span class="font-semibold text-sm text-white">What is your refund policy?</span>
             <span class="faq-icon text-[#e5b449] text-lg leading-none shrink-0">+</span>
           </button>
@@ -791,29 +970,19 @@
         </div>
 
         <div class="surface-card rounded-md overflow-hidden">
-          <button type="button" class="faq-toggle w-full px-5 py-4 text-left flex items-center justify-between gap-3" aria-expanded="false">
-            <span class="font-semibold text-sm text-white">Will this framework work forever without changes?</span>
-            <span class="faq-icon text-[#e5b449] text-lg leading-none shrink-0">+</span>
-          </button>
-          <div class="faq-content hidden px-5 pb-4 text-sm text-gray-400 leading-relaxed border-t border-white/5 pt-3">
-            No trading concept stays static forever—markets evolve over time. Whenever conditions shift or refinements are made, updates are shared directly inside the Telegram Live Chatting &amp; Discussion Group.
-          </div>
-        </div>
-
-        <div class="surface-card rounded-md overflow-hidden">
-          <button type="button" class="faq-toggle w-full px-5 py-4 text-left flex items-center justify-between gap-3" aria-expanded="false">
+          <button type="button" class="faq-toggle w-full px-5 py-4 text-left flex items-center justify-between gap-3 bg-transparent" aria-expanded="false">
             <span class="font-semibold text-sm text-white">How do I get access after payment?</span>
             <span class="faq-icon text-[#e5b449] text-lg leading-none shrink-0">+</span>
           </button>
           <div class="faq-content hidden px-5 pb-4 text-sm text-gray-400 leading-relaxed border-t border-white/5 pt-3">
-            After payment, you will receive a direct link to join the Telegram group mentorship chat.
+            After payment, you will receive a direct link to join the discussion group.
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Contact Us Footer -->
-    <footer id="contact" class="scroll-reveal surface-card rounded-lg p-5 space-y-3 text-sm text-gray-300">
+    <!-- Contact Us Footer (Pure Dark Black Background) -->
+    <footer id="contact" class="scroll-reveal contact-card rounded-lg p-5 space-y-3 text-sm text-gray-300">
       <div class="text-xs tracking-[0.2em] text-[#e5b449] uppercase">Contact Us</div>
       <div class="space-y-2">
         <div class="flex items-center justify-between gap-2 border-b border-white/10 pb-2">
@@ -851,20 +1020,17 @@
           <div class="text-sm font-bold text-[#e5b449]">&#8377;9,999</div>
         </div>
       </div>
-      <button type="button" data-pay-trigger
+      <a href="https://rzp.io/rzp/f84xBvX" target="_blank" rel="noopener noreferrer"
         class="gold-cta px-6 py-3 rounded-md font-semibold tracking-[0.16em] uppercase text-xs">
         Join Class
-      </button>
+      </a>
     </div>
   </div>
 
-  <!-- Optional Inline Notice Toast (No alert()) -->
+  <!-- Inline Notice Toast -->
   <div id="toast" class="fixed bottom-24 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-md bg-[#1c1610] border border-[#e5b449]/60 text-xs text-[#f3d286] shadow-xl hidden"></div>
 
   <script>
-    // Live Razorpay Payment Link
-    const RAZORPAY_PAYMENT_LINK = "https://rzp.io/rzp/f84xBvX";
-
     // Slide-out drawer logic
     const drawerOverlay = document.getElementById("drawerOverlay");
     document.getElementById("menuOpenBtn").addEventListener("click", () => {
@@ -880,13 +1046,12 @@
       link.addEventListener("click", () => drawerOverlay.classList.add("hidden"));
     });
 
-    // Repeatable Hero Right-to-Left Animation on Scroll
-    const heroSection = document.getElementById("heroSection");
-    const heroItems = heroSection.querySelectorAll(".rtl-anim");
-    const heroObserver = new IntersectionObserver((entries) => {
+    // Repeatable Right-to-Left Animation on Scroll (Hero + Section Headers)
+    const rtlObserver = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
-          heroItems.forEach((el) => {
+          const items = entry.target.querySelectorAll(".rtl-anim");
+          items.forEach((el) => {
             el.classList.remove("run-rtl");
             void el.offsetWidth;
             el.classList.add("run-rtl");
@@ -894,9 +1059,9 @@
         }
       });
     }, { threshold: 0.2 });
-    heroObserver.observe(heroSection);
+    document.querySelectorAll(".rtl-group").forEach((group) => rtlObserver.observe(group));
 
-    // Repeatable Section Scroll Reveal Animation
+    // Repeatable Section Scroll Reveal
     const revealObserver = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
@@ -908,20 +1073,151 @@
     }, { threshold: 0.12 });
     document.querySelectorAll(".scroll-reveal").forEach((el) => revealObserver.observe(el));
 
-    // Interactive FAQ accordion
-    document.querySelectorAll(".faq-toggle").forEach((btn) => {
+    // Simple Left-to-Right Candle Animation (Golden Fib & Phantom Zone)
+    function attachCandlePrintObserver(cardId, stepMs) {
+      const card = document.getElementById(cardId);
+      if (!card) return;
+      const candles = Array.from(card.querySelectorAll(".candle"));
+      let runId = 0;
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const currentRun = ++runId;
+            candles.forEach((c) => (c.style.opacity = "0"));
+            candles.forEach((c, idx) => {
+              setTimeout(() => {
+                if (runId !== currentRun) return;
+                c.style.opacity = "1";
+              }, idx * stepMs);
+            });
+          } else {
+            runId++;
+          }
+        });
+      }, { threshold: 0.25 });
+
+      observer.observe(card);
+    }
+
+    attachCandlePrintObserver("cardGoldenFib", 45);
+    attachCandlePrintObserver("cardPhantom", 38);
+
+    // 5-Phase Diamond Pattern Animation
+    (function initDiamondAnimation() {
+      const card = document.getElementById("cardDiamond");
+      if (!card) return;
+
+      const preCandles = Array.from(card.querySelectorAll("#diamondCandlesPre .candle"));
+      const postCandles = Array.from(card.querySelectorAll("#diamondCandlesPost .candle"));
+      const poly = document.getElementById("diamondPoly");
+      const toolLower = document.getElementById("diamondToolLower");
+      const toolUpper = document.getElementById("diamondToolUpper");
+      const exhaustion = document.getElementById("diamondExhaustion");
+      let runId = 0;
+
+      function resetDiamond() {
+        preCandles.forEach((c) => (c.style.opacity = "0"));
+        postCandles.forEach((c) => (c.style.opacity = "0"));
+        [poly, toolLower, toolUpper, exhaustion].forEach((el) => {
+          el.classList.remove("draw-visible");
+          el.classList.add("draw-hidden");
+        });
+      }
+
+      function playDiamond() {
+        const currentRun = ++runId;
+        resetDiamond();
+
+        const preStep = 55;
+        // Phase 1: Candles up to Diamond end
+        preCandles.forEach((c, idx) => {
+          setTimeout(() => {
+            if (runId !== currentRun) return;
+            c.style.opacity = "1";
+          }, idx * preStep);
+        });
+
+        let t = preCandles.length * preStep + 180;
+
+        // Phase 2: Diamond polygon draws
+        setTimeout(() => {
+          if (runId !== currentRun) return;
+          poly.classList.remove("draw-hidden");
+          poly.classList.add("draw-visible");
+        }, t);
+
+        t += 480;
+
+        // Phase 3: Lower price tool draws
+        setTimeout(() => {
+          if (runId !== currentRun) return;
+          toolLower.classList.remove("draw-hidden");
+          toolLower.classList.add("draw-visible");
+        }, t);
+
+        t += 480;
+
+        // Phase 4: Upper price tool + Exhaustion Zone reveal
+        setTimeout(() => {
+          if (runId !== currentRun) return;
+          toolUpper.classList.remove("draw-hidden");
+          toolUpper.classList.add("draw-visible");
+        }, t);
+
+        t += 360;
+
+        setTimeout(() => {
+          if (runId !== currentRun) return;
+          exhaustion.classList.remove("draw-hidden");
+          exhaustion.classList.add("draw-visible");
+        }, t);
+
+        t += 340;
+
+        // Phase 5: Post-rejection candles print left-to-right
+        postCandles.forEach((c, idx) => {
+          setTimeout(() => {
+            if (runId !== currentRun) return;
+            c.style.opacity = "1";
+          }, t + idx * 60);
+        });
+      }
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            playDiamond();
+          } else {
+            runId++;
+          }
+        });
+      }, { threshold: 0.25 });
+
+      observer.observe(card);
+    })();
+
+    // Interactive FAQ Accordion (Single-open, default closed)
+    const faqButtons = document.querySelectorAll(".faq-toggle");
+    faqButtons.forEach((btn) => {
       btn.addEventListener("click", () => {
-        const content = btn.nextElementSibling;
-        const icon = btn.querySelector(".faq-icon");
         const isOpen = btn.getAttribute("aria-expanded") === "true";
 
-        btn.setAttribute("aria-expanded", String(!isOpen));
-        content.classList.toggle("hidden", isOpen);
-        icon.textContent = isOpen ? "+" : "−";
+        faqButtons.forEach((otherBtn) => {
+          otherBtn.setAttribute("aria-expanded", "false");
+          otherBtn.nextElementSibling.classList.add("hidden");
+          otherBtn.querySelector(".faq-icon").textContent = "+";
+        });
+
+        if (!isOpen) {
+          btn.setAttribute("aria-expanded", "true");
+          btn.nextElementSibling.classList.remove("hidden");
+          btn.querySelector(".faq-icon").textContent = "−";
+        }
       });
     });
 
-    // Toast helper (replaces alert())
+    // Toast helper
     const toast = document.getElementById("toast");
     let toastTimer;
     function showToast(message) {
@@ -931,19 +1227,7 @@
       toastTimer = setTimeout(() => toast.classList.add("hidden"), 2800);
     }
 
-    // Wire all PAY / JOIN CLASS buttons directly to RAZORPAY_PAYMENT_LINK
-    document.querySelectorAll("[data-pay-trigger]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        drawerOverlay.classList.add("hidden");
-        if (RAZORPAY_PAYMENT_LINK && !RAZORPAY_PAYMENT_LINK.includes("YOUR_PAYMENT_LINK")) {
-          window.location.href = RAZORPAY_PAYMENT_LINK;
-        } else {
-          showToast("Set your live Razorpay Payment Link in RAZORPAY_PAYMENT_LINK before publishing.");
-        }
-      });
-    });
-
-    // Copy-friendly Telegram handle button using document.execCommand('copy')
+    // Copy Telegram handle button
     document.getElementById("copyTelegramBtn").addEventListener("click", () => {
       const tempInput = document.createElement("input");
       tempInput.value = "@karanmaneofficial";
