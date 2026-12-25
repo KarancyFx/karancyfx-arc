@@ -10,7 +10,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="./logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     :root {
@@ -29,12 +29,18 @@
         radial-gradient(circle at 50% 0%, rgba(79, 40, 0, 0.35), transparent 55%);
       background-size: 44px 44px, 44px 44px, 100% 100%;
       color: #f3f4f6;
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
       overflow-x: hidden;
     }
 
     .font-editorial {
-      font-family: 'Playfair Display', Georgia, serif;
+      font-family: 'Space Grotesk', system-ui, sans-serif;
+      letter-spacing: -0.02em;
+    }
+
+    .font-mono-label {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+      font-variant-numeric: tabular-nums;
     }
 
     .surface-card {
@@ -203,7 +209,7 @@
             <path d="M7 17l10-10" />
           </svg>
         </div>
-        <span class="text-sm font-semibold tracking-[0.22em] text-[#e5b449] uppercase">KarancyFx</span>
+        <span class="font-mono-label text-sm font-semibold tracking-[0.22em] text-[#e5b449] uppercase">KarancyFx</span>
       </a>
       <button id="menuOpenBtn" type="button" aria-label="Open menu"
         class="w-11 h-11 rounded-md border border-[#4f2800] bg-[#0e1219] flex flex-col items-center justify-center gap-1.5 hover:border-[#d6a237] transition-colors">
@@ -227,7 +233,7 @@
               <path d="M7 17l10-10" />
             </svg>
           </div>
-          <span class="text-sm font-semibold tracking-[0.22em] text-[#e5b449] uppercase">KarancyFx</span>
+          <span class="font-mono-label text-sm font-semibold tracking-[0.22em] text-[#e5b449] uppercase">KarancyFx</span>
         </div>
         <button id="menuCloseBtn" type="button" aria-label="Close menu"
           class="w-11 h-11 rounded-md border border-[#4f2800] text-[#e5b449] text-2xl leading-none flex items-center justify-center hover:border-[#d6a237] transition-colors">
@@ -269,13 +275,13 @@
 
     <!-- Hero Section (Right-to-Left Repeatable Animation) -->
     <section class="rtl-group space-y-4">
-      <div class="rtl-anim run-rtl delay-1 flex items-center gap-3 text-xs font-medium tracking-[0.22em] text-[#e5b449] uppercase">
+      <div class="rtl-anim run-rtl delay-1 font-mono-label flex items-center gap-3 text-xs font-medium tracking-[0.2em] text-[#e5b449] uppercase">
         <span class="w-8 h-px bg-[#d6a237]"></span>
         <span>KarancyFx Presents</span>
       </div>
 
       <div>
-        <h1 class="rtl-anim run-rtl delay-2 font-editorial text-6xl font-bold leading-none text-[#e5b449] tracking-tight">
+        <h1 class="rtl-anim run-rtl delay-2 font-editorial text-6xl font-bold leading-none text-[#e5b449]">
           ARC
         </h1>
         <p class="rtl-anim run-rtl delay-3 font-editorial text-2xl sm:text-[26px] font-semibold text-white mt-2 leading-snug">
@@ -283,11 +289,11 @@
         </p>
       </div>
 
-      <p class="rtl-anim run-rtl delay-4 text-[11px] font-semibold tracking-[0.2em] text-[#d6a237] uppercase leading-relaxed">
+      <p class="rtl-anim run-rtl delay-4 font-mono-label text-[11px] font-medium tracking-[0.16em] text-[#d6a237] uppercase leading-relaxed">
         Structured Reversal &amp; Execution Complete Mentorship
       </p>
 
-      <p class="rtl-anim run-rtl delay-5 font-editorial italic text-[22px] text-gray-200 leading-snug pt-1">
+      <p class="rtl-anim run-rtl delay-5 italic text-[19px] text-gray-200 leading-snug pt-1">
         Read Price Geometry, Measure Supply &amp; Demand &amp; Map Exhaustion Zones
       </p>
     </section>
@@ -295,11 +301,11 @@
     <!-- Our Approach Section (Continuous Floating Card) -->
     <section class="scroll-reveal">
       <div class="approach-float surface-card rounded-lg p-6 space-y-4 border border-[#d6a237]/30 shadow-2xl shadow-black/50">
-        <div class="flex items-center gap-3 text-xs font-medium tracking-[0.22em] text-[#e5b449] uppercase">
+        <div class="font-mono-label flex items-center gap-3 text-xs font-medium tracking-[0.2em] text-[#e5b449] uppercase">
           <span class="w-8 h-px bg-[#d6a237]"></span>
           <span>Our Approach</span>
         </div>
-        <h2 class="font-editorial text-3xl text-white leading-snug">
+        <h2 class="font-editorial text-3xl font-bold text-white leading-snug">
           Pure Calculation. Zero Noise.
         </h2>
         <div class="grid grid-cols-2 gap-2.5">
@@ -325,29 +331,29 @@
     <!-- Program Snapshot (2x2 Overview Grid with Header) -->
     <section class="scroll-reveal space-y-4">
       <div class="rtl-group space-y-2">
-        <div class="rtl-anim delay-1 flex items-center gap-3 text-xs tracking-[0.22em] text-[#e5b449] uppercase">
+        <div class="rtl-anim delay-1 font-mono-label flex items-center gap-3 text-xs tracking-[0.2em] text-[#e5b449] uppercase">
           <span class="w-8 h-px bg-[#d6a237]"></span>
           <span>Program Snapshot</span>
         </div>
-        <h2 class="rtl-anim delay-2 font-editorial text-3xl text-white">Mentorship at a Glance</h2>
+        <h2 class="rtl-anim delay-2 font-editorial text-3xl font-bold text-white">Mentorship at a Glance</h2>
       </div>
 
       <div class="grid grid-cols-2 surface-card rounded-lg overflow-hidden divide-x divide-y divide-white/10">
         <div class="p-4">
-          <div class="text-[10px] tracking-[0.2em] text-gray-400 uppercase">Duration</div>
-          <div class="text-lg font-editorial leading-snug text-white mt-1">2–3 Weeks</div>
+          <div class="font-mono-label text-[10px] tracking-[0.18em] text-gray-400 uppercase">Duration</div>
+          <div class="text-lg font-editorial font-semibold leading-snug text-white mt-1">2–3 Weeks</div>
         </div>
         <div class="p-4">
-          <div class="text-[10px] tracking-[0.2em] text-gray-400 uppercase">Mentorship</div>
-          <div class="text-lg font-editorial leading-snug text-white mt-1">Small Batch (2–4 Students)</div>
+          <div class="font-mono-label text-[10px] tracking-[0.18em] text-gray-400 uppercase">Mentorship</div>
+          <div class="text-lg font-editorial font-semibold leading-snug text-white mt-1">Small Batch (2–4 Students)</div>
         </div>
         <div class="p-4">
-          <div class="text-[10px] tracking-[0.2em] text-gray-400 uppercase">Format</div>
-          <div class="text-lg font-editorial leading-snug text-white mt-1">Only Live</div>
+          <div class="font-mono-label text-[10px] tracking-[0.18em] text-gray-400 uppercase">Format</div>
+          <div class="text-lg font-editorial font-semibold leading-snug text-white mt-1">Only Live</div>
         </div>
         <div class="p-4">
-          <div class="text-[10px] tracking-[0.2em] text-gray-400 uppercase">Community</div>
-          <div class="text-lg font-editorial leading-snug text-white mt-1">Telegram Lifetime Mentorship Group</div>
+          <div class="font-mono-label text-[10px] tracking-[0.18em] text-gray-400 uppercase">Community</div>
+          <div class="text-lg font-editorial font-semibold leading-snug text-white mt-1">Telegram Lifetime Mentorship Group</div>
         </div>
       </div>
     </section>
@@ -355,11 +361,11 @@
     <!-- Curriculum (Modules 01–06) -->
     <section id="curriculum" class="scroll-reveal space-y-4">
       <div class="rtl-group space-y-3">
-        <div class="rtl-anim delay-1 flex items-center gap-3 text-xs tracking-[0.22em] text-[#e5b449] uppercase">
+        <div class="rtl-anim delay-1 font-mono-label flex items-center gap-3 text-xs tracking-[0.2em] text-[#e5b449] uppercase">
           <span class="w-8 h-px bg-[#d6a237]"></span>
           <span>The Curriculum</span>
         </div>
-        <h2 class="rtl-anim delay-2 font-editorial text-4xl text-white">What You Will Learn</h2>
+        <h2 class="rtl-anim delay-2 font-editorial text-4xl font-bold text-white">What You Will Learn</h2>
         <p class="rtl-anim delay-3 text-sm text-gray-400 leading-relaxed">
           Six focused modules covering market structure, equidistant projection levels, reversal setups and concepts, entry confirmation, and risk management.
         </p>
@@ -367,38 +373,38 @@
 
       <div class="space-y-3 pt-1">
         <article class="surface-card rounded-md p-5 space-y-2 hover:border-[#d6a237]/40 transition-colors">
-          <div class="text-xs font-semibold tracking-[0.2em] text-[#e5b449]">01</div>
-          <h3 class="font-editorial text-2xl text-white">Market Structure</h3>
+          <div class="font-mono-label text-xs font-semibold tracking-[0.18em] text-[#e5b449]">01</div>
+          <h3 class="font-editorial text-xl font-bold text-white">Market Structure</h3>
           <p class="text-sm text-gray-400 leading-relaxed">Read market structure with supply and demand, and identify fake CHoCH using calculated Fibonacci levels.</p>
         </article>
 
         <article class="surface-card rounded-md p-5 space-y-2 hover:border-[#d6a237]/40 transition-colors">
-          <div class="text-xs font-semibold tracking-[0.2em] text-[#e5b449]">02</div>
-          <h3 class="font-editorial text-2xl text-white">Equidistant Projection Levels</h3>
+          <div class="font-mono-label text-xs font-semibold tracking-[0.18em] text-[#e5b449]">02</div>
+          <h3 class="font-editorial text-xl font-bold text-white">Equidistant Projection Levels</h3>
           <p class="text-sm text-gray-400 leading-relaxed">Dividing market structure into equal segments with values that adapt daily; works on every instrument.</p>
         </article>
 
         <article class="surface-card rounded-md p-5 space-y-2 hover:border-[#d6a237]/40 transition-colors">
-          <div class="text-xs font-semibold tracking-[0.2em] text-[#e5b449]">03</div>
-          <h3 class="font-editorial text-2xl text-white">Golden Fibonacci Setup</h3>
+          <div class="font-mono-label text-xs font-semibold tracking-[0.18em] text-[#e5b449]">03</div>
+          <h3 class="font-editorial text-xl font-bold text-white">Golden Fibonacci Setup</h3>
           <p class="text-sm text-gray-400 leading-relaxed">Supply/demand exhaustion measurement where adjacent zones merge into key reversal levels; works on every instrument (forex, crypto, stocks, commodities).</p>
         </article>
 
         <article class="surface-card rounded-md p-5 space-y-2 hover:border-[#d6a237]/40 transition-colors">
-          <div class="text-xs font-semibold tracking-[0.2em] text-[#e5b449]">04</div>
-          <h3 class="font-editorial text-2xl text-white">Phantom Zone Concept</h3>
+          <div class="font-mono-label text-xs font-semibold tracking-[0.18em] text-[#e5b449]">04</div>
+          <h3 class="font-editorial text-xl font-bold text-white">Phantom Zone Concept</h3>
           <p class="text-sm text-gray-400 leading-relaxed">Uncover hidden market moves and plan execution accordingly—mapping reaction zones where price is likely to respond.</p>
         </article>
 
         <article class="surface-card rounded-md p-5 space-y-2 hover:border-[#d6a237]/40 transition-colors">
-          <div class="text-xs font-semibold tracking-[0.2em] text-[#e5b449]">05</div>
-          <h3 class="font-editorial text-2xl text-white">Entry Module — CSF (Confirmed Structure Flip)</h3>
+          <div class="font-mono-label text-xs font-semibold tracking-[0.18em] text-[#e5b449]">05</div>
+          <h3 class="font-editorial text-xl font-bold text-white">Entry Module — CSF (Confirmed Structure Flip)</h3>
           <p class="text-sm text-gray-400 leading-relaxed">Early structure flip confirmation and execution rules designed to keep stop-losses tight.</p>
         </article>
 
         <article class="surface-card rounded-md p-5 space-y-2 hover:border-[#d6a237]/40 transition-colors">
-          <div class="text-xs font-semibold tracking-[0.2em] text-[#e5b449]">06</div>
-          <h3 class="font-editorial text-2xl text-white">Capital Preservation &amp; Risk Management</h3>
+          <div class="font-mono-label text-xs font-semibold tracking-[0.18em] text-[#e5b449]">06</div>
+          <h3 class="font-editorial text-xl font-bold text-white">Capital Preservation &amp; Risk Management</h3>
           <p class="text-sm text-gray-400 leading-relaxed">Position sizing, lot calculation, risk-reward structuring, and trading psychology improvement.</p>
         </article>
       </div>
@@ -407,11 +413,11 @@
     <!-- Proprietary Frameworks (Between Curriculum and Mentorship Features) -->
     <section id="frameworks" class="space-y-6">
       <div class="rtl-group space-y-2">
-        <div class="rtl-anim delay-1 flex items-center gap-3 text-xs tracking-[0.22em] text-[#e5b449] uppercase">
+        <div class="rtl-anim delay-1 font-mono-label flex items-center gap-3 text-xs tracking-[0.2em] text-[#e5b449] uppercase">
           <span class="w-8 h-px bg-[#d6a237]"></span>
           <span>Proprietary Frameworks</span>
         </div>
-        <h2 class="rtl-anim delay-2 font-editorial text-3xl text-white">Chart Examples</h2>
+        <h2 class="rtl-anim delay-2 font-editorial text-3xl font-bold text-white">Chart Examples</h2>
         <p class="rtl-anim delay-3 text-sm text-gray-400 leading-relaxed">
           Visual walkthroughs illustrating how each calculation maps onto price action.
         </p>
@@ -420,7 +426,7 @@
       <!-- Card 1: GOLDEN FIBONACCI SETUP • EXAMPLE -->
       <article id="cardGoldenFib" class="surface-card rounded-lg overflow-hidden shadow-2xl shadow-black/50">
         <div class="px-4 py-3 border-b border-white/10 flex items-center justify-between bg-[#0b0f16]">
-          <div class="flex items-center gap-2.5 text-[11px] font-semibold tracking-[0.15em] text-gray-200 uppercase">
+          <div class="font-mono-label flex items-center gap-2.5 text-[11px] font-semibold tracking-[0.12em] text-gray-200 uppercase">
             <span class="flex gap-1.5" aria-hidden="true">
               <i class="w-2 h-2 rounded-full bg-[#4f2800] inline-block"></i>
               <i class="w-2 h-2 rounded-full bg-[#9b711c] inline-block"></i>
@@ -428,7 +434,7 @@
             </span>
             <span>Golden Fibonacci Setup</span>
           </div>
-          <span class="text-[10px] font-semibold tracking-[0.18em] px-2.5 py-1 rounded border border-[#4f2800] text-[#e5b449] bg-[#1c1610] uppercase">
+          <span class="font-mono-label text-[10px] font-semibold tracking-[0.16em] px-2.5 py-1 rounded border border-[#4f2800] text-[#e5b449] bg-[#1c1610] uppercase">
             Example
           </span>
         </div>
@@ -523,7 +529,7 @@
       <!-- Card 2: PHANTOM ZONE CONCEPT • EXAMPLE -->
       <article id="cardPhantom" class="surface-card rounded-lg overflow-hidden shadow-2xl shadow-black/50">
         <div class="px-4 py-3 border-b border-white/10 flex items-center justify-between bg-[#0b0f16]">
-          <div class="flex items-center gap-2.5 text-[11px] font-semibold tracking-[0.15em] text-gray-200 uppercase">
+          <div class="font-mono-label flex items-center gap-2.5 text-[11px] font-semibold tracking-[0.12em] text-gray-200 uppercase">
             <span class="flex gap-1.5" aria-hidden="true">
               <i class="w-2 h-2 rounded-full bg-[#4f2800] inline-block"></i>
               <i class="w-2 h-2 rounded-full bg-[#9b711c] inline-block"></i>
@@ -531,7 +537,7 @@
             </span>
             <span>Phantom Zone Concept</span>
           </div>
-          <span class="text-[10px] font-semibold tracking-[0.18em] px-2.5 py-1 rounded border border-[#4f2800] text-[#e5b449] bg-[#1c1610] uppercase">
+          <span class="font-mono-label text-[10px] font-semibold tracking-[0.16em] px-2.5 py-1 rounded border border-[#4f2800] text-[#e5b449] bg-[#1c1610] uppercase">
             Example
           </span>
         </div>
@@ -629,7 +635,7 @@
       <!-- Card 3: DIAMOND PATTERN • EXAMPLE (5-Phase Animation) -->
       <article id="cardDiamond" class="surface-card rounded-lg overflow-hidden shadow-2xl shadow-black/50">
         <div class="px-4 py-3 border-b border-white/10 flex items-center justify-between bg-[#0b0f16]">
-          <div class="flex items-center gap-2.5 text-[11px] font-semibold tracking-[0.15em] text-gray-200 uppercase">
+          <div class="font-mono-label flex items-center gap-2.5 text-[11px] font-semibold tracking-[0.12em] text-gray-200 uppercase">
             <span class="flex gap-1.5" aria-hidden="true">
               <i class="w-2 h-2 rounded-full bg-[#4f2800] inline-block"></i>
               <i class="w-2 h-2 rounded-full bg-[#9b711c] inline-block"></i>
@@ -637,7 +643,7 @@
             </span>
             <span>Diamond Pattern</span>
           </div>
-          <span class="text-[10px] font-semibold tracking-[0.18em] px-2.5 py-1 rounded border border-[#4f2800] text-[#e5b449] bg-[#1c1610] uppercase">
+          <span class="font-mono-label text-[10px] font-semibold tracking-[0.16em] px-2.5 py-1 rounded border border-[#4f2800] text-[#e5b449] bg-[#1c1610] uppercase">
             Example
           </span>
         </div>
@@ -731,11 +737,11 @@
     <!-- Mentorship Features -->
     <section id="features" class="scroll-reveal space-y-4">
       <div class="rtl-group space-y-2">
-        <div class="rtl-anim delay-1 flex items-center gap-3 text-xs tracking-[0.22em] text-[#e5b449] uppercase">
+        <div class="rtl-anim delay-1 font-mono-label flex items-center gap-3 text-xs tracking-[0.2em] text-[#e5b449] uppercase">
           <span class="w-8 h-px bg-[#d6a237]"></span>
           <span>Mentorship Features</span>
         </div>
-        <h2 class="rtl-anim delay-2 font-editorial text-3xl text-white">How the Mentorship Is Delivered</h2>
+        <h2 class="rtl-anim delay-2 font-editorial text-3xl font-bold text-white">How the Mentorship Is Delivered</h2>
       </div>
 
       <div class="space-y-3">
@@ -753,11 +759,11 @@
     <!-- Student Reviews Marquee (No Sample Review tag | 1x 3★, 2x 4★, 3x 5★) -->
     <section id="reviews" class="scroll-reveal space-y-4">
       <div class="rtl-group space-y-2">
-        <div class="rtl-anim delay-1 flex items-center gap-3 text-xs tracking-[0.22em] text-[#e5b449] uppercase">
+        <div class="rtl-anim delay-1 font-mono-label flex items-center gap-3 text-xs tracking-[0.2em] text-[#e5b449] uppercase">
           <span class="w-8 h-px bg-[#d6a237]"></span>
           <span>Student Reviews</span>
         </div>
-        <h2 class="rtl-anim delay-2 font-editorial text-3xl text-white">What Students Say</h2>
+        <h2 class="rtl-anim delay-2 font-editorial text-3xl font-bold text-white">What Students Say</h2>
       </div>
 
       <div class="reviews-marquee -mx-4 px-4 py-1">
@@ -842,17 +848,17 @@
     <!-- Pricing Section -->
     <section id="pricing" class="scroll-reveal surface-card rounded-lg p-6 space-y-4 border border-[#4f2800]">
       <div class="flex items-center justify-between gap-2">
-        <div class="text-xs tracking-[0.2em] text-[#e5b449] uppercase">Enrollment</div>
-        <span class="text-[10px] font-semibold tracking-[0.16em] px-2.5 py-1 rounded-full bg-[#e5b449]/15 border border-[#e5b449]/40 text-[#e5b449] uppercase">60% Off</span>
+        <div class="font-mono-label text-xs tracking-[0.18em] text-[#e5b449] uppercase">Enrollment</div>
+        <span class="font-mono-label text-[10px] font-semibold tracking-[0.14em] px-2.5 py-1 rounded-full bg-[#e5b449]/15 border border-[#e5b449]/40 text-[#e5b449] uppercase">60% Off</span>
       </div>
-      <h2 class="font-editorial text-3xl text-white leading-snug">ARC — Complete Mentorship</h2>
+      <h2 class="font-editorial text-3xl font-bold text-white leading-snug">ARC — Complete Mentorship</h2>
       <div class="flex items-baseline gap-3">
-        <div class="text-4xl font-editorial font-medium text-gray-400 line-through">&#8377;25,000</div>
-        <div class="text-xl font-bold text-[#e5b449]">&#8377;9,999</div>
+        <div class="font-mono-label text-3xl font-medium text-gray-400 line-through">&#8377;25,000</div>
+        <div class="font-mono-label text-xl font-bold text-[#e5b449]">&#8377;9,999</div>
       </div>
       <p class="text-sm text-gray-400 leading-relaxed">One-time mentorship fee. Includes live sessions for a small batch of 2–4 students and Telegram Lifetime Mentorship Group access.</p>
       <a href="https://rzp.io/rzp/f84xBvX" target="_blank" rel="noopener noreferrer"
-        class="gold-cta block text-center w-full py-4 rounded-md font-semibold tracking-[0.2em] uppercase text-sm">
+        class="gold-cta font-mono-label block text-center w-full py-4 rounded-md font-bold tracking-[0.2em] uppercase text-sm">
         PAY
       </a>
     </section>
@@ -860,18 +866,18 @@
     <!-- Interactive FAQ Accordion Section (All 11 Items) -->
     <section id="faq" class="scroll-reveal space-y-4">
       <div class="rtl-group space-y-2">
-        <div class="rtl-anim delay-1 flex items-center gap-3 text-xs tracking-[0.22em] text-[#e5b449] uppercase">
+        <div class="rtl-anim delay-1 font-mono-label flex items-center gap-3 text-xs tracking-[0.2em] text-[#e5b449] uppercase">
           <span class="w-8 h-px bg-[#d6a237]"></span>
           <span>FAQ</span>
         </div>
-        <h2 class="rtl-anim delay-2 font-editorial text-3xl text-white">Frequently Asked Questions</h2>
+        <h2 class="rtl-anim delay-2 font-editorial text-3xl font-bold text-white">Frequently Asked Questions</h2>
       </div>
 
       <div class="space-y-3" id="faqAccordion">
         <div class="surface-card rounded-md overflow-hidden">
           <button type="button" class="faq-toggle w-full px-5 py-4 text-left flex items-center justify-between gap-3 bg-transparent" aria-expanded="false">
             <span class="font-semibold text-sm text-white">How are the live mentorship sessions conducted?</span>
-            <span class="faq-icon text-[#e5b449] text-lg leading-none shrink-0">+</span>
+            <span class="faq-icon font-mono-label text-[#e5b449] text-lg leading-none shrink-0">+</span>
           </button>
           <div class="faq-content hidden px-5 pb-4 text-sm text-gray-400 leading-relaxed border-t border-white/5 pt-3">
             Sessions are conducted live in small batches of 2–4 students so every participant gets direct attention and real-time chart feedback.
@@ -881,7 +887,7 @@
         <div class="surface-card rounded-md overflow-hidden">
           <button type="button" class="faq-toggle w-full px-5 py-4 text-left flex items-center justify-between gap-3 bg-transparent" aria-expanded="false">
             <span class="font-semibold text-sm text-white">Do I need prior trading experience before joining?</span>
-            <span class="faq-icon text-[#e5b449] text-lg leading-none shrink-0">+</span>
+            <span class="faq-icon font-mono-label text-[#e5b449] text-lg leading-none shrink-0">+</span>
           </button>
           <div class="faq-content hidden px-5 pb-4 text-sm text-gray-400 leading-relaxed border-t border-white/5 pt-3">
             Having prior knowledge is helpful for better understanding, as this is a relatively advanced mentorship program. However, if you are completely new, foundational reference material will be provided to help you get up to speed.
@@ -891,7 +897,7 @@
         <div class="surface-card rounded-md overflow-hidden">
           <button type="button" class="faq-toggle w-full px-5 py-4 text-left flex items-center justify-between gap-3 bg-transparent" aria-expanded="false">
             <span class="font-semibold text-sm text-white">What is the duration and structure of each live session?</span>
-            <span class="faq-icon text-[#e5b449] text-lg leading-none shrink-0">+</span>
+            <span class="faq-icon font-mono-label text-[#e5b449] text-lg leading-none shrink-0">+</span>
           </button>
           <div class="faq-content hidden px-5 pb-4 text-sm text-gray-400 leading-relaxed border-t border-white/5 pt-3">
             Each session runs for approximately 1 to 1.5 hours. The first 30 minutes are dedicated to homework review and corrections, followed by the main live lecture.
@@ -901,7 +907,7 @@
         <div class="surface-card rounded-md overflow-hidden">
           <button type="button" class="faq-toggle w-full px-5 py-4 text-left flex items-center justify-between gap-3 bg-transparent" aria-expanded="false">
             <span class="font-semibold text-sm text-white">In which language are the live sessions conducted?</span>
-            <span class="faq-icon text-[#e5b449] text-lg leading-none shrink-0">+</span>
+            <span class="faq-icon font-mono-label text-[#e5b449] text-lg leading-none shrink-0">+</span>
           </button>
           <div class="faq-content hidden px-5 pb-4 text-sm text-gray-400 leading-relaxed border-t border-white/5 pt-3">
             Live lectures are conducted in Hindi, while all trading terms and terminology are taught in English.
@@ -911,7 +917,7 @@
         <div class="surface-card rounded-md overflow-hidden">
           <button type="button" class="faq-toggle w-full px-5 py-4 text-left flex items-center justify-between gap-3 bg-transparent" aria-expanded="false">
             <span class="font-semibold text-sm text-white">Will session notes or PDFs be provided?</span>
-            <span class="faq-icon text-[#e5b449] text-lg leading-none shrink-0">+</span>
+            <span class="faq-icon font-mono-label text-[#e5b449] text-lg leading-none shrink-0">+</span>
           </button>
           <div class="faq-content hidden px-5 pb-4 text-sm text-gray-400 leading-relaxed border-t border-white/5 pt-3">
             No. Pre-written notes are not provided—you will need to take your own notes during the live lectures for better retention and practice.
@@ -921,7 +927,7 @@
         <div class="surface-card rounded-md overflow-hidden">
           <button type="button" class="faq-toggle w-full px-5 py-4 text-left flex items-center justify-between gap-3 bg-transparent" aria-expanded="false">
             <span class="font-semibold text-sm text-white">Which instruments and markets does this mentorship cover?</span>
-            <span class="faq-icon text-[#e5b449] text-lg leading-none shrink-0">+</span>
+            <span class="faq-icon font-mono-label text-[#e5b449] text-lg leading-none shrink-0">+</span>
           </button>
           <div class="faq-content hidden px-5 pb-4 text-sm text-gray-400 leading-relaxed border-t border-white/5 pt-3">
             The concepts work on every instrument across all liquid markets—including forex, crypto, stocks, and commodities—because they are built around price geometry and supply-demand structure.
@@ -931,7 +937,7 @@
         <div class="surface-card rounded-md overflow-hidden">
           <button type="button" class="faq-toggle w-full px-5 py-4 text-left flex items-center justify-between gap-3 bg-transparent" aria-expanded="false">
             <span class="font-semibold text-sm text-white">Are session recordings provided?</span>
-            <span class="faq-icon text-[#e5b449] text-lg leading-none shrink-0">+</span>
+            <span class="faq-icon font-mono-label text-[#e5b449] text-lg leading-none shrink-0">+</span>
           </button>
           <div class="faq-content hidden px-5 pb-4 text-sm text-gray-400 leading-relaxed border-t border-white/5 pt-3">
             No. This is an only-live mentorship program designed for real-time interaction, live chart breakdowns, and direct Q&amp;A.
@@ -941,7 +947,7 @@
         <div class="surface-card rounded-md overflow-hidden">
           <button type="button" class="faq-toggle w-full px-5 py-4 text-left flex items-center justify-between gap-3 bg-transparent" aria-expanded="false">
             <span class="font-semibold text-sm text-white">What happens if I miss a live session?</span>
-            <span class="faq-icon text-[#e5b449] text-lg leading-none shrink-0">+</span>
+            <span class="faq-icon font-mono-label text-[#e5b449] text-lg leading-none shrink-0">+</span>
           </button>
           <div class="faq-content hidden px-5 pb-4 text-sm text-gray-400 leading-relaxed border-t border-white/5 pt-3">
             Because there are no recordings, you can review missed points during the next homework slot or ask in the group. If you have an emergency and cannot attend, please update the discussion group in advance so the session can be rescheduled after discussing with everyone.
@@ -951,7 +957,7 @@
         <div class="surface-card rounded-md overflow-hidden">
           <button type="button" class="faq-toggle w-full px-5 py-4 text-left flex items-center justify-between gap-3 bg-transparent" aria-expanded="false">
             <span class="font-semibold text-sm text-white">Will I still have access to the Telegram group after the 2–3 weeks end?</span>
-            <span class="faq-icon text-[#e5b449] text-lg leading-none shrink-0">+</span>
+            <span class="faq-icon font-mono-label text-[#e5b449] text-lg leading-none shrink-0">+</span>
           </button>
           <div class="faq-content hidden px-5 pb-4 text-sm text-gray-400 leading-relaxed border-t border-white/5 pt-3">
             Yes. Once the mentorship ends, you will be added to the Telegram Lifetime Mentorship Group with lifetime access, where future updates will also be shared.
@@ -961,7 +967,7 @@
         <div class="surface-card rounded-md overflow-hidden">
           <button type="button" class="faq-toggle w-full px-5 py-4 text-left flex items-center justify-between gap-3 bg-transparent" aria-expanded="false">
             <span class="font-semibold text-sm text-white">What is your refund policy?</span>
-            <span class="faq-icon text-[#e5b449] text-lg leading-none shrink-0">+</span>
+            <span class="faq-icon font-mono-label text-[#e5b449] text-lg leading-none shrink-0">+</span>
           </button>
           <div class="faq-content hidden px-5 pb-4 text-sm text-gray-400 leading-relaxed border-t border-white/5 pt-3">
             All mentorship fees are strictly non-refundable once enrolled, as seats in live sessions and community access are limited.
@@ -971,7 +977,7 @@
         <div class="surface-card rounded-md overflow-hidden">
           <button type="button" class="faq-toggle w-full px-5 py-4 text-left flex items-center justify-between gap-3 bg-transparent" aria-expanded="false">
             <span class="font-semibold text-sm text-white">How do I get access after payment?</span>
-            <span class="faq-icon text-[#e5b449] text-lg leading-none shrink-0">+</span>
+            <span class="faq-icon font-mono-label text-[#e5b449] text-lg leading-none shrink-0">+</span>
           </button>
           <div class="faq-content hidden px-5 pb-4 text-sm text-gray-400 leading-relaxed border-t border-white/5 pt-3">
             After payment, you will receive a direct link to join the discussion group.
@@ -982,22 +988,22 @@
 
     <!-- Contact Us Footer (Pure Dark Black Background) -->
     <footer id="contact" class="scroll-reveal contact-card rounded-lg p-5 space-y-3 text-sm text-gray-300">
-      <div class="text-xs tracking-[0.2em] text-[#e5b449] uppercase">Contact Us</div>
+      <div class="font-mono-label text-xs tracking-[0.2em] text-[#e5b449] uppercase">Contact Us</div>
       <div class="space-y-2">
         <div class="flex items-center justify-between gap-2 border-b border-white/10 pb-2">
-          <span class="text-xs uppercase tracking-[0.14em] text-gray-400">Email</span>
+          <span class="font-mono-label text-xs uppercase tracking-[0.14em] text-gray-400">Email</span>
           <a href="mailto:karancyfxofficial@gmail.com" class="text-white hover:text-[#e5b449] transition-colors font-medium break-all">
             karancyfxofficial@gmail.com
           </a>
         </div>
         <div class="flex items-center justify-between gap-2">
-          <span class="text-xs uppercase tracking-[0.14em] text-gray-400">Telegram</span>
+          <span class="font-mono-label text-xs uppercase tracking-[0.14em] text-gray-400">Telegram</span>
           <div class="flex items-center gap-2">
             <a href="https://t.me/karanmaneofficial" target="_blank" rel="noopener noreferrer" class="text-white hover:text-[#e5b449] transition-colors font-medium">
               @karanmaneofficial
             </a>
             <button id="copyTelegramBtn" type="button" aria-label="Copy Telegram handle"
-              class="text-[10px] uppercase tracking-[0.12em] px-2 py-1 rounded border border-[#4f2800] text-[#e5b449] hover:border-[#d6a237] transition-colors">
+              class="font-mono-label text-[10px] uppercase tracking-[0.12em] px-2 py-1 rounded border border-[#4f2800] text-[#e5b449] hover:border-[#d6a237] transition-colors">
               Copy
             </button>
           </div>
@@ -1013,21 +1019,21 @@
   <div class="fixed bottom-0 inset-x-0 z-30 bg-[#07090d]/95 backdrop-blur-md border-t border-[#4f2800]">
     <div class="max-w-md mx-auto px-4 py-3 flex items-center justify-between gap-3">
       <div>
-        <div class="text-[10px] tracking-[0.2em] text-gray-400 uppercase">Offer Price</div>
+        <div class="font-mono-label text-[10px] tracking-[0.18em] text-gray-400 uppercase">Offer Price</div>
         <div class="flex items-baseline gap-2">
-          <div class="text-xl font-medium text-gray-400 line-through">&#8377;25,000</div>
-          <div class="text-sm font-bold text-[#e5b449]">&#8377;9,999</div>
+          <div class="font-mono-label text-lg font-medium text-gray-400 line-through">&#8377;25,000</div>
+          <div class="font-mono-label text-sm font-bold text-[#e5b449]">&#8377;9,999</div>
         </div>
       </div>
       <a href="https://rzp.io/rzp/f84xBvX" target="_blank" rel="noopener noreferrer"
-        class="gold-cta px-6 py-3 rounded-md font-semibold tracking-[0.16em] uppercase text-xs">
+        class="gold-cta font-mono-label px-6 py-3 rounded-md font-bold tracking-[0.14em] uppercase text-xs">
         Join Class
       </a>
     </div>
   </div>
 
   <!-- Inline Notice Toast -->
-  <div id="toast" class="fixed bottom-24 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-md bg-[#1c1610] border border-[#e5b449]/60 text-xs text-[#f3d286] shadow-xl hidden"></div>
+  <div id="toast" class="font-mono-label fixed bottom-24 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-md bg-[#1c1610] border border-[#e5b449]/60 text-xs text-[#f3d286] shadow-xl hidden"></div>
 
   <script>
     // Slide-out drawer logic
